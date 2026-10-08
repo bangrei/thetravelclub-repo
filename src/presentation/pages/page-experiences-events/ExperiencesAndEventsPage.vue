@@ -9,8 +9,8 @@
         <div class="pr-banner">
           <base-responsive-image
             class="pr-image"
-            name="experiences-banner"
-            alt="Experiences and events"
+            name="events-main-banner"
+            alt="Events"
             sizes="100vw"
             loading="eager"
           />
@@ -173,12 +173,21 @@ export default {
   width: 100%;
   padding: 24px;
 }
+@media (min-width: 672px) and (max-width: 1024px) {
+  .pr-banner {
+    aspect-ratio: 16/9;
+  }
+}
+@media (min-width: 1025px) {
+  .pr-banner {
+    aspect-ratio: 5/1.5;
+  }
+}
 @media (min-width: 672px) {
   .events-head {
     padding-inline: 7%;
   }
   .pr-banner {
-    aspect-ratio: 5/1.5;
     .pr-banner-content {
       padding-inline: 7% !important;
     }
