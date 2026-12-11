@@ -7,6 +7,13 @@ import { createRouter, createWebHistory } from "vue-router";
 
 const routes = [
   {
+    path: "/receipt-storage",
+    name: "ReceiptStoragePage",
+    component: function () {
+      return import("../presentation/pages/page-receipt-storage/ReceiptStoragePage.vue");
+    },
+  },
+  {
     path: "/luggage-services",
     name: "LuggageServicesPage",
     component: function () {

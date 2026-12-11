@@ -19,7 +19,7 @@
           </div>
         </div>
         <div class="pr-content">
-          <button>Inquire Partnership <i class="material-icons-outlined">launch</i></button>
+          <button @click="toggleForm(true)">Inquire Partnership <i class="material-icons-outlined">launch</i></button>
           <partnerships-item 
             v-for="(block, index) in blocks" 
             :key="index"
@@ -29,6 +29,19 @@
             :reversed="block.reversed"/>
           <base-contact-us/>
         </div>
+        <base-modal :show="showForm">
+          <template v-slot:header>
+              <div class="modal-header header-flex justify-between">
+                  <h3>&nbsp;</h3>
+                  <span class="material-icons-outlined close-btn" @click="toggleForm(false)">close</span>
+              </div>
+          </template>
+          <template v-slot:body>
+            <iframe v-if="showForm"
+              aria-label="Partnership Form" 
+              src="https://app.formcrafts.com/037682fd"></iframe>
+          </template>
+      </base-modal>
       </div>
     </template>
   </layout-variant-two>
@@ -45,6 +58,7 @@ export default {
   },
   data(){
     return {
+      showForm: false,
       blocks: [
         {
           title: "Merchant Partners",
@@ -101,10 +115,31 @@ export default {
       ],
       registerLink: "https://products.pioneer.com.ph/PrimerGroup/Gfz96737O2kLWMdQxttX8M4dnFy9e7e4bHtVxEQwlV8l2OxQJhOBT6paz9REMk3rKw1KzbNHJvSewzunTpoLyw"
     }
+  },
+  methods: {
+    toggleForm(value){
+      this.showForm = value == true;
+    }
   }
 }
 </script>
 <style scoped lang="scss">
+iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 600px;
+  z-index: 1;
+  padding-bottom: 50px;
+  border: 0;
+}
+.close-btn {
+  cursor: pointer;
+}
+.modal-header {
+  background: $white-smokey !important;
+  border: none !important;
+  padding: 10px 20px !important;
+}
 .pr-container {
   width: 100%;
   display: flex;

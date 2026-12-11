@@ -22,6 +22,7 @@
             :alt="item.name"
             sizes="(max-width: 671px) 72vw, (max-width: 1024px) 46vw, 280px"
           />
+          <i v-else-if="item.icon" class="menu-icon material-icons-outlined">{{ item.icon }}</i>
         </div>
         <span class="menu-title">{{ item.name }}</span>
       </router-link>
@@ -97,6 +98,13 @@ export default {
           name: "Partnerships",
           link: "/partnerships",
           image: "partnership",
+          enabled: true,
+        },
+        {
+          name: "Receipt Storage",
+          link: "/receipt-storage",
+          image: "",
+          icon: "receipt_long",
           enabled: true,
         },
         {
@@ -225,11 +233,18 @@ export default {
       overflow: hidden;
       background: $secondary-color-20;
       aspect-ratio: 5/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       img {
         width: 100%;
         height: 100%;
         aspect-ratio: inherit;
         object-fit: cover;
+      }
+      .menu-icon {
+        font-size: 6em !important;
+        color: $secondary-color-50;
       }
     }
     .menu-title {
