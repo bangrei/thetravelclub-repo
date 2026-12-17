@@ -994,6 +994,8 @@ export default {
         flex-direction: column;
         gap: 20px;
         margin-bottom: 20px;
+        padding-top: 20px;
+        border-top: 1px solid $secondary-color-20;
     }
     .activity-content {
         width: 100%;
