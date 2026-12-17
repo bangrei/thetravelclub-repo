@@ -13,26 +13,21 @@ export default {
 			default: "",
 			required: false,
 		},
-		initOpen: {
+		noBorder: {
 			type: Boolean,
 			default: false
-		},
-		largeTitle: {
-			type: Boolean,
-			default: false
-		},
+		}
 	},
 	data() {
 		return {
 			isClosed: false,
 		};
 	},
-	created() {
-		if(this.initOpen) this.isClosed = true;
-	},
+
 	methods: {
 		toggleAccordion: function () {
 			this.isClosed = !this.isClosed;
+			this.$emit('toggle-accordion', this.isClosed);
 		},
 	},
 
@@ -45,25 +40,25 @@ export default {
 
 		togglerState() {
 			if (this.isClosed) {
-				return "remove";
+				return "keyboard_arrow_up";
 			} else {
-				return "add";
+				return "keyboard_arrow_down";
 			}
 		},
 
 		computeHeaderClasses() {
 			if (this.isUsingIcon) {
 				return {
-					header: "accordion__header",
+					header: `accordion__header ${this.noBorder ? "borderless" : ""}`,
 					icon: "accordion__header__icon",
 					title: "accordion__header__title--icon",
 					toggle: "accordion__header__toggle",
 				};
 			}
 			return {
-				header: "accordion__header",
+				header: `accordion__header ${this.noBorder ? "borderless" : ""}`,
 				icon: "accordion__header__icon material-icons",
-				title: `accordion__header__title body-1-normal ${this.largeTitle ? "large" : "medium"}`,
+				title: "accordion__header__title body-1-normal medium",
 				toggle: "accordion__header__toggle",
 			};
 		},
@@ -100,7 +95,7 @@ export default {
 				class: "accordion",
 			},
 			[
-				h("div", { class: "accordion__header" }, [
+				h("div", { class: `accordion__header ${this.noBorder ? "borderless" : ""}` }, [
 					h(
 						"div",
 						{ class: this.computeHeaderClasses.icon },
@@ -168,26 +163,25 @@ export default {
 
 .accordion {
 	min-height: 56px;
-	width: 100%;
 
 	&__header {
 		display: flex;
-		border-bottom: 1px solid $secondary-color-10;
+		&:not(.borderless){
+			border-bottom: 1px solid $secondary-color-10;
+		}
 
 		&__icon {
 			align-self: center;
 		}
 
 		&__title {
-			font-weight: bold;
+			font-family: 'Akzidenz Grotesk', sans-serif;
+			font-weight: 600;
 			padding: 16px 0;
 			align-self: center;
-			color: $secondary-color-90;
+			color: $secondary-color-80;
 			flex-grow: 1;
 			text-align: left;
-			&:is(.large){
-				font-size: x-large;
-			}
 		}
 
 		&__title--icon {
@@ -199,7 +193,7 @@ export default {
 
 		&__toggle {
 			grid-area: toggle;
-			color: $secondary-color-90;
+			color: $secondary-color-70;
 			padding: 0 !important;
 		}
 	}
@@ -217,7 +211,7 @@ export default {
 		}
 
 		&--opened {
-			max-height: fit-content;
+			max-height: 1000px;
 		}
 	}
 
@@ -231,7 +225,7 @@ export default {
 		margin-left: 40px;
 
 		&--opened {
-			max-height: fit-content;
+			max-height: 1000px;
 		}
 	}
 }

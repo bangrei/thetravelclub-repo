@@ -76,7 +76,7 @@ export default createStore({
     allowedPaymentTypes: ["OFFLINE", "CASH", "PAYMAYA"],
     eventBanner: null,
     loginBanner: null,
-    hideRating: true,
+    hideRating: false,
   },
   mutations: {
     setHideRating(state, hidden) {

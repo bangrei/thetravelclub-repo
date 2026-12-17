@@ -1,5 +1,5 @@
 <template>
-	<layout-variant-two :show-loading-screen="loading">
+	<layout-variant-two :show-loading-screen="false">
         <template v-slot:header>
 			<div class="slide-down">
                 <base-nav-content/>
@@ -7,7 +7,8 @@
 			</div>
 		</template>
 		<template v-slot:body>
-            <div class="head-banner">
+            <event-page-skeleton v-if="loading" variant="details"/>
+            <!-- <div class="head-banner">
                 <div class="back-btn" @click="goBack()">
                     <span class="material-icons">arrow_back</span>
                     <span>Back</span>
@@ -23,9 +24,9 @@
                         :event="selectedSession" 
                         :selectedCategory="selectedSession.year"/>
                 </div>
-            </div>
-            <div ref="container" class="container" v-if="!isEmpty(eventDetails)">
-                <button 
+            </div> -->
+            <div ref="container" class="container" v-else-if="!isEmpty(eventDetails)">
+                <!-- <button 
                     @click="goToExternalLink" 
                     v-if="eventDetails?.externalLink" 
                     class="book-now"
@@ -182,8 +183,153 @@
                             <div class="review-content" v-html="review.content"></div>
                         </div>
                     </div>
+                </div> -->
+                <h2 class="event-title">{{ eventDetails?.name }}</h2>
+                <div class="event-layout">
+                    <div :class="['event-layout-image', carouselLayout, {'single-img': eventDetails?.banners.length == 1} ]">
+                        <div :class="['event-img', {'no-image': isEmpty(eventDetails?.banners)}]">
+                            <img v-if="eventDetails?.banners.length == 1" :src="getImage(eventDetails?.banners[0].id)"/>
+                            <event-details-carousel
+                                v-else-if="eventDetails?.banners.length > 1"
+                                :banners="eventDetails?.banners" 
+                            />
+                        </div>
+                    </div>
+                    <div class="event-layout-content">
+                        <div class="rating-info">
+                            <div class="rating-info-mark">
+                                <div class="rating-info-mark-wrapper">
+                                    <div class="rating-value" v-if="ratingPoints > 0">
+                                        {{ ratingPointsDisplay }}
+                                    </div>
+                                    <div class="rating-stars">
+                                        <div 
+                                            class="rating-star" 
+                                            v-for="(rs,rx) in ratingStars" :key="rx">
+                                            <div 
+                                                class="rating-star-half"
+                                                :class="{'selected': rs.rated > 0}">
+                                                <span class="star-odd material-icons">star</span>
+                                            </div>
+                                            <div 
+                                                class="rating-star-half"
+                                                :class="{'selected': rs.rated > 1}">
+                                                <span class="star-even material-icons">star</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="review-anchor" v-if="reviewsList.length">{{ reviewsList.length }} reviews</span>
+                                <div class="review-anchor" v-else>
+                                    Be the first person to review this event. 
+                                    <span style="cursor:pointer;"><b @click="clickReview">Click here</b></span>
+                                </div>
+                            </div>
+                            <div class="session-location">
+                                <span class="session-location-title">Schedule</span>
+                                <span class="session-location-address">{{ eventDate }}</span>
+                            </div>
+                            <div class="session-location" v-if="selectedSession">
+                                <span class="session-location-title">Location</span>
+                                <span class="session-location-address">{{ selectedSession.location.string }}</span>
+                            </div>
+                            <div class="session-location">
+                                <span class="session-location-title">Slots</span>
+                                <span class="session-location-address">{{ eventDetailsInfo?.spots ? 'Available' : 'Unavailable' }}</span>
+                            </div>
+                            <div class="start-price-content">
+                                <div class="start-price-info">
+                                    <span class="start-price-label" v-if="eventDetailsInfo?.spots">{{ eventDetailsInfo.priceDisplay.sublabel }}</span>
+                                    <span class="start-price-value">
+                                        {{ eventDetailsInfo?.spots ? eventDetailsInfo.priceDisplay.label : 'Coming soon' }}
+                                    </span>
+                                </div>
+                                <small v-if="eventDetailsInfo?.spots">
+                                    <i>*Eligible discount applied at checkout</i>
+                                </small>
+                            </div>
+                            <button @click="scrollToSessions"
+                                type="button" 
+                                :class="['book-session', {'disabled': !eventDetailsInfo?.spots}]"
+                            >Book a session</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="event-description" v-html="eventDetails?.description"></div>
+                <div class="activity">
+                    <div class="event-title">Itinerary</div>
+                    <div class="activity-content">
+                        <div :class="['map-content', {'full-map': !itineraryList?.length}]">
+                            <iframe
+                                :src="mapUrl"
+                                width="100%"
+                                height="450"
+                                style="border:0;width:100%;aspect-ratio: inherit;"
+                                loading="lazy"
+                                allowfullscreen></iframe>
+                        </div>
+                        <div class="activity-wrapper" v-if="itineraryList?.length">
+                            <base-accordion 
+                                :accordionTitle="faq.title" 
+                                v-for="faq in faqList"
+                                :key="faq.id">
+                                <div v-html="faq.body"></div>
+                            </base-accordion>
+                        </div>
+                    </div>
+                </div>
+                <div class="activity" v-if="inclusions?.length > 0">
+                    <div class="event-title">Inclusions</div>
+                    <div class="activity-content">
+                        <div class="activity-wrapper">
+                            <div class="custom__block inline">
+                                <div 
+                                    :class="['custom__block__item', {'with-icon': !field.image, 'with-image': field.image != null}]" 
+                                    v-for="field in inclusions"
+                                    :key="field.id">
+                                    <img v-if="field.image" :src="getImage(field.image, 'width=100')" width="50" height="50" :alt="field.title"/>
+                                    <div class="custom__block__item__content">
+                                        <div class="custom__block__item__title retain-text font-bold" v-html="field.title"></div>
+                                        <div class="custom__block__item__body" v-html="field.body"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="activity" v-if="guidelines?.length">
+                    <div class="event-title">Adventure Guidelines</div>
+                    <div class="activity-content">
+                        <div class="activity-wrapper">
+                            <div :class="['custom__block', {'cols': guidelines?.length <= 3}]">
+                                <div 
+                                    class="custom__block__item" 
+                                    v-for="block in guidelines"
+                                    :key="block.id">
+                                    <div class="custom__block__item__content">
+                                        <div class="custom__block__item__title" v-html="block.title"></div>
+                                        <div class="custom__block__item__body" v-html="block.body"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="activity" v-if="faqList?.length">
+                    <div class="event-title">F.A.Q</div>
+                    <div class="activity-content">
+                        <div class="activity-wrapper">
+                            <base-accordion 
+                                :accordionTitle="faq.title" 
+                                v-for="faq in faqList"
+                                :key="faq.id">
+                                <div v-html="faq.body"></div>
+                            </base-accordion>
+                        </div>
+                    </div>
                 </div>
             </div>
+            <base-empty-event-state v-else/>
 
             <base-modal :show="writeReview">
                 <template v-slot:header>
@@ -282,20 +428,23 @@ import { getEunoiaCustomerDetails } from "@/connector/v4/customerConnector";
 import utility from "@/presentation/mixins/utility.js";
 import { isEmpty } from "lodash";
 import moment from 'moment-timezone';
-import EventBlock from './components/EventBlock.vue';
-import ActivitiesCarousel from "./components/ActivitiesCarousel.vue";
+import EventPageSkeleton from "./components/EventPageSkeleton.vue";
+import EventDetailsCarousel from "./components/EventDetailsCarousel.vue";
 
 export default {
 	name: "EventDetails",
 	mixins: [utility],
 	components: {
         LayoutVariantTwo,
-        EventBlock,
-        ActivitiesCarousel
+        //EventBlock,
+        //ActivitiesCarousel,
+        EventPageSkeleton,
+        EventDetailsCarousel,
 	},
 	data() {
 		return {
-            loading: false,
+            carouselLayout: 'square',
+            loading: true,
             opened: false,
             category: "",
             eventName: null,
@@ -344,6 +493,120 @@ export default {
 	},
 	watch: {},
     computed: {
+        ratingPointsDisplay(){
+            const points = Number(this.ratingPoints);
+            if (!Number.isFinite(points)) return '0.0';
+            return points.toFixed(1);
+        },
+        itineraryKeys(){
+            if(!this.eventDetails?.extraFields?.length) return [];
+            let one = this.eventDetails?.extraFields?.find((it) => it.property == 'itinerary');
+            if(!one) return [];
+            let keys = one?.value ? one.value.split(',').map((it) => it.trim()).filter((it) => it != '' || it != null) : [];
+            return keys?.map((it) => it.toLowerCase());
+        },
+        inclusionKeys(){
+            if(!this.eventDetails?.extraFields?.length) return [];
+            let one = this.eventDetails?.extraFields?.find((it) => it.property == 'inclusions');
+            if(!one) return [];
+            let keys = one?.value ? one.value.split(',').map((it) => it.trim()).filter((it) => it != '' || it != null) : [];
+            return keys?.map((it) => it.toLowerCase());
+        },
+        inclusions(){
+            let keys = this.inclusionKeys;
+            if(!keys?.length) return [];
+            keys = keys.map((it) => it.toLowerCase());
+            return this.eventDetails.customBlocks.filter((it) => {
+                return keys.includes(it.title.toLowerCase());
+            })
+        },
+        guidelines(){
+            let keys = this.inclusionKeys;
+            if(!keys?.length) return this.eventDetails.customBlocks;
+            return this.eventDetails.customBlocks.filter((it) => {
+                return !keys.includes(it.title.toLowerCase());
+            })
+        },
+        customFields(){
+            if(!this.eventDetails?.customFields?.length) return [];
+            let fields = [];
+            for(let i = 0; i < this.eventDetails.customFields?.length; i++){
+                let values = this.eventDetails.customFields[i].fieldValues;
+                if(values?.filter((v) => (v.cost || 0) > 0 ).length){
+                    fields.push(this.eventDetails.customFields[i])
+                }
+            }
+            return fields;
+        },
+        mapUrl(){
+            let url = 'https://maps.google.com/maps?t=&z=15&ie=UTF8&iwloc=&output=embed';
+            if(!this.selectedSession) return url;
+            return `${url}&q=${encodeURIComponent(this.selectedSession.location.string)}`;
+        },
+        itineraryList(){
+            if(!this.selectedSession) return [];
+            if(this.itineraryKeys?.length){
+                return this.selectedSession.faq?.filter((f) => this.itineraryKeys.includes(f.title.toLowerCase()))
+            }
+            return [];
+        },
+        faqList(){
+            if(!this.selectedSession) return [];
+            if(this.itineraryKeys?.length){
+                return this.selectedSession.faq?.filter((f) => !this.itineraryKeys.includes(f.title.toLowerCase()))
+            }
+            return this.selectedSession.faq;
+        },
+        filteredSessions(){
+            if(!this.sessionsList?.length) return [];
+            let sessions = [...this.sessionsList];
+            switch(this.sortSchedule){
+                case 'Date':
+                    sessions?.sort((a,b) => {
+                        return moment(a.startDate).format('x') - moment(b.startDate).format('x')
+                    });
+                    break;
+                case 'Package':
+                    sessions?.sort((a,b) => a.price - b.price);
+                    break;
+                case 'Availability':
+                    sessions?.sort((a,b) => a.spotLeft - b.spotLeft);
+                    break;
+            }
+            if(this.filterDate){
+                return sessions.filter((sess) => {
+                    return moment.tz(sess.startDate, 'Asia/Singapore').format('YYYY-MM-DD') == this.filterDate;
+                })
+            }
+            return sessions;
+        },
+        sessionsList(){
+            if(!this.eventDetails) return [];
+            if(!this.eventDetails.sessions?.length) return [];
+            let sessions = [];
+            for(let i = 0; i < this.eventDetails.sessions.length; i++){
+                for(let n =0; n < this.eventDetails.sessions[i].items.length; n++){
+                    //if(this.eventDetails.sessions[i].items[n].isExpired) continue;
+                    sessions.push(this.eventDetails.sessions[i].items[n]);
+                }
+            }
+            return sessions?.sort((a,b) => {
+                return moment(a.startDate).format('x') - moment(b.startDate).format('x')
+            });
+        },
+        eventDetailsInfo(){
+            if(!this.selectedSession) return { startPrice: 0, spots: false};
+            let startPrice = this.selectedSession.price;
+            let spots = this.selectedSession.spotLeft > 0;
+            let priceDisplay = (() => {
+                if(startPrice > 0){
+                    return {label: this.currency(startPrice), sublabel: 'Starting at'}
+                }
+                return {label: 'FREE & Paid Sessions', sublabel: ''}
+            })();
+
+            return { startPrice, priceDisplay, spots }
+        },
         isHideRating(){
             return this.$store.getters.getHideRating == true;
         },
@@ -371,10 +634,15 @@ export default {
             let session = this.eventDetails.sessions?.find((it) => {
                 return it.sessionTimeId == this.timeId;
             });
+            let momente = moment();
+            let today = moment.tz(momente, "Asia/Singapore").format('YYYYMMDD');
+            let endDate = moment.tz(session.endDate, "Asia/Singapore").format('YYYYMMDD');
             session = {
-                ...session, ...{
+                ...session, 
+                ...{
                     parent: this.eventDetails,
-                    year: moment.tz(session.startDate, "Asia/Singapore").format('YYYY')
+                    year: moment.tz(session.startDate, "Asia/Singapore").format('YYYY'),
+                    isExpired: parseInt(endDate) > parseInt(today) ? false : true
                 }
             }
 
@@ -413,6 +681,7 @@ export default {
         },
         eventDate() {
             if (isEmpty(this.selectedSession)) return "";
+            if(!this.selectedSession.showSpots) return 'Open Schedule';
             let a = this.selectedSession.startDate;
             let b = this.selectedSession.endDate;
             let from = moment.tz(a, 'Asia/Singapore').format('YYYYMMDD');
@@ -453,6 +722,13 @@ export default {
         },
     },
     methods: {
+        updateCarouselLayout() {
+            let wid = window.innerWidth;
+            let carouselLayout = 'potrait';
+            if (wid >= 672) carouselLayout = 'square';
+            if (wid > 672 && wid < 1024) carouselLayout = 'potrait';
+            this.carouselLayout = carouselLayout;
+        },
         goToExternalLink(){
             if(!this.isLoggedIn()) {
                 return this.$router.push({
@@ -562,7 +838,7 @@ export default {
                 return this.$router.push({
                     path: '/login',
                     query: {
-                        redirect: `/event/${this.$route.params.category}/${this.$route.params.eventId}`
+                        redirect: `/event/${this.$route.params.timeId}`
                     }
                 });
             }
@@ -607,6 +883,7 @@ export default {
             let today = moment.tz(momente, "Asia/Singapore").format('x');
             let year = moment.tz(momente, "Asia/Singapore").format('YYYY');
             let hiddenEvents = this.$store.getters.getHiddenEvents || [];
+            let hideEvents = [...hiddenEvents, ...[parseInt(this.eventId)]];
             if (!isEmpty(parent.banners)) {
                 parent.banners = parent.banners.map((it) => {
                     it.image = this.getImage(it.id);
@@ -619,7 +896,7 @@ export default {
                 let categories = it.categories.filter((c) => { return parent.categories.includes(c) });
                 let y = moment.tz(it.startDate, "Asia/Singapore").format('YYYY');
                 let timeIds = it.sessions.map((s) => { return s.sessionTimeId.toString() });
-                if (hiddenEvents.includes(it.id)) return false;
+                if (hideEvents.includes(it.id)) return false;
                 if (timeIds.includes(this.timeId.toString())) return false;
                 return it.endDate > today && (categories.length > 0 || y == year);
             });
@@ -641,9 +918,9 @@ export default {
                 return this.goTo('ErrorPage');
             }
             this.setReviewRatings();
-            setTimeout(() => {
+            this.$nextTick(() => {
                 this.resizeImageHandler();
-            }, 20);
+            });
         },
         getImage(image, small){
             if(!image) return "";
@@ -657,28 +934,272 @@ export default {
     },
 	async created() {
 		try {
+            let self = this;
 			this.loading = true;
-            window.addEventListener("resize", this.resizeImageHandler);
+            this.updateCarouselLayout();
+            window.addEventListener("resize", () => {
+                self.resizeImageHandler();
+                self.updateCarouselLayout();
+            });
             document.addEventListener("mousedown", (event) => {
                 let sorter = document.querySelector(".sort-list");
                 if(sorter && sorter.contains(event.target)) return;
                 if (this.showFilter) this.showFilter = false;
             });
-            await this.refreshMainData(true);
+            if (!this.$store.getters.hasInited) await this.refreshMainData(true);
             if(!isEmpty(this.$route.params)) {
                 this.timeId = this.$route.params.timeId;
-                return this.getEventDetails();
+                await this.getEventDetails();
             }
-			this.loading = false;
 		} catch (error) {
-			this.loading = false;
 			this.showNotification("alert", "error_outline", error);
-		}
+		} finally {
+            this.loading = false;
+        }
 	},
 };
 </script>
 
 <style scoped lang="scss">
+    .start-price-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+        align-items: end;
+        width: 100%;
+        margin-top: auto;
+        .start-price-info {
+            display: flex;
+            gap: 8px;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+        .start-price-label {
+            font-size: 16px;
+        }
+        .start-price-value {
+            font-family: 'Akzidenz Grotesk', sans-serif;
+            font-weight: normal !important;
+            font-size: 30px;
+        }
+    }
+    .event-description {
+        width: 100%;
+        display: block;
+        margin-block: 20px;
+    }
+    .activity {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+    .activity-content {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        .map-content {
+            flex: 1;
+            aspect-ratio: 5/3;
+            height: fit-content;
+            overflow: hidden;
+            border: 1px solid $secondary-color-20;
+            border-radius: 24px;
+        }
+        .activity-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+    }
+    .custom__block {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        &__item {
+            width: fit-content;
+            display: inline-flex;
+            gap: 12px;
+            align-items: baseline;
+            &:not(.with-icon) {
+                &:not(.with-image)::before {
+                    content: "";
+                    min-width: 8px;
+                    min-height: 8px;
+                    border-radius: 50%;
+                    background: $secondary-color-80;
+                }
+            }
+            &:is(.with-icon) {
+                align-items: flex-start;
+                &::before {
+                    content: "check_box";
+                    color: $secondary-color-80;
+                    min-width: 25px;
+                    min-height: 25px;
+                    background: $white;
+                    font-family: "Material Icons Outlined";
+                    font-weight: normal;
+                    font-style: normal;
+                    font-size: 28px;
+                    letter-spacing: normal;
+                    text-transform: none;
+                    display: inline-block;
+                    white-space: nowrap;
+                    word-wrap: normal;
+                    direction: ltr;
+                    text-rendering: optimizeLegibility;
+                    -webkit-font-smoothing: antialiased;
+                }
+                &:is(.radio-block) {
+                    &::before {
+                        content: "radio_button_checked" !important;
+                    }
+                }
+            }
+            &:is(.with-image){
+                align-items: center !important;
+                img {
+                    min-width: 50px;
+                    max-width: 50px;
+                    min-height: 50px;
+                    max-height: 50px;
+                    object-fit: contain;
+                }
+            }
+            &__content {
+                width: fit-content;
+                display: inline;
+                gap: 4px;
+            }
+            &__title {
+                font-family: 'Akzidenz Grotesk Regular', sans-serif;
+                text-align: left;
+                font-weight: 600;
+            }
+            &__body {
+                text-align: left;
+            }
+        }
+    }
+    .book-session {
+        cursor: pointer;
+        width: 100%;
+        padding: 10px 24px;
+        border-radius: 999px;
+        background: $yellow-main;
+        color: $secondary-color-80;
+        font-family: 'Akzidenz Grotesk', sans-serif;
+        font-weight: 600;
+        text-decoration: none;
+        text-align: center;
+        margin-top: 24px;
+        border: none;
+        &:is(.disabled){
+            pointer-events: none;
+            background: $secondary-color-30;
+            color: $secondary-color-60;
+        }
+    }
+    .event-layout {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        .event-layout-content{
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .event-layout-image {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow: hidden;
+            border-radius: 20px 20px 0 0;
+            overflow: hidden;
+            align-items: center;
+            justify-content: center;
+            .event-img {
+                margin-block: 0 !important;
+            }
+            &:is(.single-img) {
+                aspect-ratio: 5/3;
+                width: 100%;
+                border-radius: 20px;
+                background: $secondary-color-20;
+                border: 1px solid $secondary-color-20;
+                img {
+                    width: 100%;
+                    aspect-ratio: inherit;
+                    object-fit: contain;
+                }
+            }
+        }
+    }
+    .rating-info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        text-align: left;
+        flex-wrap: wrap;
+        gap: 16px;
+        height: 100%;
+        .rating-info-mark {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+        .rating-info-mark-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-family: 'Akzidenz Grotesk', sans-serif;
+            .rating-value {
+                color: $secondary-color-100;
+                font-size: 22px;
+                line-height: 22px;
+                letter-spacing: 0px;
+            }
+            .rating-icon {
+                color: $primary-color-60;
+                font-size: 24px !important;
+                line-height: 1;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .rating-stars {
+                display: flex;
+                align-items: center;
+            }
+        }
+        .review-anchor {
+            text-decoration: none;
+            color: $secondary-color-50;
+        }
+        .session-location {
+            display: flex;
+            flex-direction: column;
+            .session-location-title {
+                font-weight: normal;
+                color: $secondary-color-50;
+            }
+            .session-location-address {
+                font-family: 'Akzidenz Grotesk', sans-serif;
+            }
+            .material-icons {
+                font-size: 1.1em;
+                color: $primary-color-60;
+            }
+        }
+    }
     .custom-blocks-section {
         margin-top: 32px;
         display: flex;
@@ -813,6 +1334,7 @@ export default {
         display: flex;
         flex-direction: column;
         margin-inline: auto;
+        gap: 24px;
         .event-img {
             width: 100%;
             margin-block: 32px;
@@ -1346,6 +1868,45 @@ export default {
     }
 
     @media(min-width: 672px){
+        .activity-content {
+            flex-direction: row !important;
+            .map-content {
+                &:is(.full-map){
+                    aspect-ratio: 5/1.5 !important;
+                }
+            }
+        }
+        .custom__block {
+            width: 100%;
+            display: grid;
+            row-gap: 20px;
+            column-gap: 48px;
+            &:is(.inline){
+                grid-template-columns: 1fr 1fr 1fr 1fr;
+            }
+            &:not(.inline){
+                grid-template-columns: 1fr 1fr;
+            }
+            &:is(.cols){
+                display: flex !important;
+                flex-direction: column !important;
+            }
+        }
+        .event-layout {
+            flex-direction: row !important;
+            justify-content: space-between;
+            .event-layout-image {
+                flex: 3;
+                max-width: 60%;
+            }
+            .event-layout-content {
+                flex: 2;
+                max-width: 40%;
+                padding: 20px;
+                border-radius: 24px;
+                border: 1px solid $gold-dark;
+            }
+        }
         .book-now {
             margin-bottom: 0px !important;
         }
@@ -1379,7 +1940,6 @@ export default {
         }
         .container {
             padding-inline: 7% !important;
-            padding-top: 48px;
             gap: 24px;
             .event-img {
                 &.custom-carousel {
@@ -1392,6 +1952,17 @@ export default {
         }
         .event-label-more {
             padding-bottom: 0px !important;
+        }
+    }
+    @media (min-width: 672px) and (max-width: 1024px){
+        .event-layout {
+            flex-direction: column !important;
+            .event-layout-image {
+                max-width: 100% !important;
+            }
+            .event-layout-content {
+                max-width: 100% !important;
+            }
         }
     }
 </style>
