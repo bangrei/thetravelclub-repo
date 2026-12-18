@@ -175,13 +175,22 @@ const routes = [
     meta: { requireLogin: false },
   },
   {
-    path: "/event/:timeId",
+    path: "/event/:eventId",
     name: "EventDetails",
     component: function () {
       return import("../presentation/pages/page-events/EventDetails.vue");
     },
     props: true,
     meta: { requireLogin: false },
+  },
+  {
+    path: "/event/:eventId/book/:sessionTimeId",
+    name: "EventSessionDetails",
+    component: function () {
+      return import("../presentation/pages/page-events/EventSessionDetails.vue");
+    },
+    props: true,
+    meta: { requireLogin: true },
   },
   {
     path: "/booking/:eventId",

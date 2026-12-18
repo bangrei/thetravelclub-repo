@@ -24,9 +24,10 @@ export default {
     margin-inline: auto;
   }
   label {
-    font-family: 'ReplicaProBold', sans-serif;
+    font-family: 'Akzidenz Grotesk Regular', sans-serif;
     font-size: 24px;
     line-height: 38px;
+    font-weight: 600;
   }
   span {
     font-family: "Akzidenz Grotesk Regular" !important;

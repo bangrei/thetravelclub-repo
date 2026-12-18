@@ -27,7 +27,7 @@
         <div class="dropdown-overlay" @click="toggleDropdown"></div>
         <div class="dropdown-wrapper">
           <div class="dropdown-header">
-            <div class="user-avatar" v-if="!isGuestCustomer">{{ avatar(customerData?.firstName) }}</div>
+            <div class="user-avatar" v-if="!isGuestCustomer">{{ avatarIcon(customerData?.firstName) }}</div>
             <div class="user-info" v-if="!isGuestCustomer">
               <span class="user-name">{{ customerData?.firstName }}</span>
               <span class="user-email">{{ customerData?.email }}</span>
@@ -138,6 +138,15 @@ export default {
     },
     gotoPage(page){
       return goTo(page);
+    },
+    avatarIcon(name){
+      if (!name) return "";
+      let names = name.split(" ");
+      let items = [];
+      for (var n in names) {
+        items.push(names[n].substring(0, 1));
+      }
+      return items.join("");
     }
   }
 }

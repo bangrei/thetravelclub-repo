@@ -3,8 +3,8 @@
     <h2 class="upcoming-events-title" v-if="events?.length">Your next travel awaits</h2>
     <div class="upcoming-events">
       <SessionCard
-        v-for="sess in events"
-        :key="sess.sessionTimeId"
+        v-for="(sess, index) in events"
+        :key="index + '_' + sess.sessionTimeId"
         :event="sess"
       />
     </div>

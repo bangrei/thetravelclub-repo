@@ -98,15 +98,7 @@ export default {
 			if (this.contents.length <= 1) this.autoPlayTimer = 0;
 		} catch (error) {
 			console.log(error);
-		} finally {
-			window.addEventListener("resize",  this.resizeBannerHandler);
-      this.$nextTick(() => {
-        this.resizeBannerHandler();
-      });
 		}
-	},
-	beforeUnmount(){
-		window.removeEventListener("resize",  this.resizeBannerHandler);
 	}
 }
 </script>

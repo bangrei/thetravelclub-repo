@@ -1,6 +1,7 @@
 <template>
   <div class="page-skeleton" :class="variant">
     <div v-if="variant === 'details'" class="bone title"></div>
+    <div v-if="variant === 'session'" class="bone title"></div>
     <div class="layout">
       <div class="media">
         <span class="bone image"></span>
@@ -215,7 +216,7 @@ export default {
 
 @media (min-width: 672px) {
   .page-skeleton {
-    padding-inline: 7% !important;
+    padding-inline: 60px !important;
   }
   .layout {
     flex-direction: row;

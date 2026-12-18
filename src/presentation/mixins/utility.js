@@ -530,8 +530,8 @@ export default {
         });
       }
     },
-    currency(value) {
-      let currencySymbol = this.$store.getters.getCurrencySymbol;
+    currency(value, oneSymbol) {
+      let currencySymbol = oneSymbol || this.$store.getters.getCurrencySymbol;
       let isMinus = parseFloat(value) < 0;
       if (value != null) {
         value = isMinus ? Math.abs(value).toFixed(2) : value.toFixed(2);
@@ -1448,6 +1448,28 @@ export default {
         });
       });
       return data;
+    },
+    eventCurrencyOptions(eventDetails){
+      let hq = this.$store.getters.getHeadquarter;
+      let currencies = eventDetails.currencyConversions.filter((curr) => {
+        return curr.currencySymbol != hq?.headquarter?.currencySymbol;
+      });
+      let parentCurrency = {
+        currencyName: hq?.headquarter?.currency,
+        currencySymbol: hq?.headquarter?.currencySymbol
+      }
+      return { parentCurrency, currencies}
+    },
+    slugName(name) {
+      if (!name) return "";
+      let names = name
+        .replace(/[^a-zA-Z0-9 ]/g, "")
+        .split(" ")
+        ?.map((it) => {
+          if (it.toUpperCase() == it) return it;
+          return it.toLowerCase();
+        });
+      return names.join("-");
     },
     avatar(name) {
       if (!name) return "";

@@ -754,6 +754,180 @@ body {
   row-gap: 24px;
 }
 
+.inputs {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 24px;
+
+  .input-con {
+    margin-bottom: 0 !important;
+  }
+}
+.input-con {
+  width: 100%;
+  position: relative;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+
+  &:not(.has-html)::before {
+    content: attr(data-label);
+    text-align: left;
+    font-size: 0.9em;
+    color: $secondary-color-70;
+    pointer-events: none;
+    display: block;
+    padding-inline: 12px;
+    padding-top: 8px;
+    background: $secondary-color-10;
+  }
+    &:is(.has-html) {
+      background: $secondary-color-10;
+      padding-top: 8px;
+      text-align: left;
+      font-size: 0.9em;
+      color: $secondary-color-70;
+  
+      .input-label,
+      .input-sublabel {
+        padding-inline: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+    }
+
+  &.with-message::after {
+    content: attr(data-sublabel);
+    text-align: left;
+    font-size: 0.8em;
+    color: $secondary-color-70;
+    width: 100%;
+    pointer-events: none;
+  }
+
+  input {
+    padding-inline: 8px;
+    width: 100%;
+    outline: none;
+    background: $secondary-color-10;
+    border-color: transparent;
+    border-bottom-color: $secondary-color-30;
+    appearance: textfield;
+    -webkit-appearance: textfield;
+    -moz-appearance: textfield;
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    &:focus {
+      border-bottom-color: $yellow-main;
+    }
+  }
+}
+.ev-cards {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ev-card {
+  width: 100%;
+  border: 1px solid $secondary-color-20;
+  border-radius: 16px;
+  background: $white;
+
+  &.plain {
+    border-color: transparent;
+    border-radius: 0 !important;
+  }
+
+  &.folded {
+    .ev-header {
+      border-bottom-color: transparent;
+    }
+
+    .ev-body {
+      max-height: 0 !important;
+      overflow: hidden;
+      padding: 0 !important;
+    }
+  }
+
+  .ev-header-wrapper {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid $secondary-color-20;
+    padding: 24px;
+  }
+
+  .ev-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .ev-header-title {
+      font-weight: bold;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .material-icons {
+        cursor: pointer;
+      }
+    }
+  }
+
+  .ev-header-subtitle {
+    font-size: 0.8em;
+    color: $secondary-color-60;
+  }
+
+  .ev-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+  }
+
+  .ev-about {
+    display: flex;
+    gap: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+
+    img {
+      height: 100px;
+      aspect-ratio: 1/1;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+  }
+
+  .ev-title {
+    font-weight: bold;
+  }
+
+  .ev-subtitle {
+    color: $secondary-color-60;
+  }
+
+  .price-display {
+    font-weight: bold;
+    font-size: 1.2em;
+    display: flex;
+    padding-block: 10px;
+    justify-content: flex-end;
+  }
+}
+
 .checkbox {
   width: fit-content;
   display: flex;

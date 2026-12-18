@@ -1,6 +1,6 @@
 <template>
-    <div :class="['card', {'unavailable': !isAvailable}]" @click="clickEventDetails">
-        <div class="card-img" v-if="isAvailable">
+    <div :class="['card', {'unavailable': !isAvailable}]">
+        <div class="card-img" v-if="isAvailable" @click="clickEventDetails">
             <img v-if="item?.parent.banners.length == 1"
                 alt="TTC event" 
                 :src="getImage(item?.parent.banners[0].id)"/>
@@ -14,7 +14,7 @@
             <span class="trip-info">Trip unavailable</span>
         </div>
         <div class="card-content">
-            <div class="card-title">{{ item.name }}</div>
+            <div class="card-title" @click="clickEventDetails">{{ item.parent.name }}</div>
             <div class="card-inline">
                 <span class="inline-text">🗓 {{ startDateDisplay }}</span>
             </div>
@@ -29,7 +29,8 @@
                 <span class="inline-icon primary material-icons">star</span>
                 <span class="inline-text primary">{{ item.ratingData?.ratingPoints }} from {{ item.ratingData?.reviewsList.length }} reviews</span>
             </div>
-            <div class="card-price">{{ item.price == 0 ? 'FREE' : currency(item.price) }}</div>
+            <div class="card-price">{{ item.price == 0 ? 'FREE' : convertCurrency(item.price) }}</div>
+            <event-currency v-if="conversions?.currencies?.length" :eventId="item.parent.id" :conversions="conversions" @onSelectedCurrency="onSelectedCurrency" />
         </div>
     </div>
 </template>
@@ -39,10 +40,12 @@ import utility from "@/presentation/mixins/utility.js";
 import { isEmpty } from "lodash";
 import moment from 'moment-timezone';
 import EventCarousel from './EventCarousel.vue';
+import EventCurrency from "./EventCurrency.vue";
 export default {
     mixins: [utility],
     components: {
         EventCarousel,
+        EventCurrency,
     },
     props: {
         event: {
@@ -53,10 +56,14 @@ export default {
     data() {
 		return {
             isDesktop: false,
-            item: null
+            item: null,
+            selectedCurrency: -1,
 		};
     },
     computed: {
+        conversions() {
+            return this.eventCurrencyOptions(this.item?.parent);
+        },
         isHideRating(){
             return this.$store.getters.getHideRating == true;
         },
@@ -92,12 +99,22 @@ export default {
         }
     },
     methods: {
+        convertCurrency(value) {
+            if (this.selectedCurrency > -1) {
+                let opt = this.conversions.currencies.find((x) => x.id == this.selectedCurrency);
+                if (opt) return this.currency(opt.conversionRate * value, opt.currencySymbol);
+            }
+            return this.currency(value);
+        },
+        onSelectedCurrency(val) {
+            this.selectedCurrency = val;
+        },
         clickEventDetails() {
             // if(!this.isAvailable) return;
             this.$router.push({
                 name: "EventDetails",
                 params: {
-                    timeId: this.item.sessionTimeId
+                    eventId: this.item.parent.id
                 },
             });
         },
