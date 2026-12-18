@@ -10,7 +10,6 @@
             <event-page-skeleton v-if="loading" variant="details"/>
             <div ref="container" class="container" v-else-if="!isEmpty(eventDetails)">
                 <div class="event-categories-wrapper">
-                    <event-currency :conversions="conversions" @onSelectedCurrency="onSelectedCurrency" />
                     <h2 class="event-title">{{ eventDetails?.name }}</h2>
                 </div>
                 <div class="event-layout">
@@ -68,9 +67,12 @@
                             <div class="start-price-content">
                                 <div class="start-price-info">
                                     <span class="start-price-label" v-if="eventDetailsInfo?.spots">{{ eventDetailsInfo.priceDisplay.sublabel }}</span>
-                                    <span class="start-price-value">
-                                        {{ eventDetailsInfo?.spots ? eventDetailsInfo.priceDisplay.label : 'Coming soon' }}
-                                    </span>
+                                    
+                                    <event-currency-dropdown v-if="eventDetailsInfo?.spots" :conversions="conversions"
+                                        :eventId="'event_' + eventDetails.id" @onSelectedCurrency="onSelectedCurrency">
+                                        <span class="start-price-value">{{ eventDetailsInfo.priceDisplay.label }}</span>
+                                    </event-currency-dropdown>
+                                    <span class="start-price-value" v-else>Coming soon</span>
                                 </div>
                                 <small v-if="eventDetailsInfo?.spots">
                                     <i>*Eligible discount applied at checkout</i>
@@ -204,7 +206,16 @@
                             <span class="date-separator">-</span>
                             <span>{{ endTimeFormat(sess) }}</span>
                         </div>
-                        <div><span class="sess-price">{{ sess.price == 0 ? 'FREE' : convertCurrency(sess.price) }}</span>{{ sess.name }}</div>
+                        <div>
+                            <span class="sess-price" v-if="sess.price == 0">FREE</span>
+                            <event-currency-dropdown v-else
+                                :conversions="conversions"
+                                :eventId="'session_'+sess.id"
+                                @onSelectedCurrency="onSelectedCurrency">
+                                <span class="sess-price">{{ convertCurrency(sess.price) }}</span>
+                            </event-currency-dropdown>
+                            <span>{{ sess.name }}</span>
+                        </div>
                         <div v-if="sess.isExpired">Unavailable</div>
                         <div v-else-if="sess.showSpots">
                             {{ sess.spotLeft }} slot{{ sess.spotLeft > 1 ? 's' : '' }} 
@@ -453,7 +464,7 @@ import moment from 'moment-timezone';
 import EventCard from './components/EventCard.vue';
 import EventDetailsCarousel from './components/EventDetailsCarousel.vue';
 import EventPageSkeleton from "./components/EventPageSkeleton.vue";
-import EventCurrency from "./components/EventCurrency.vue";
+import EventCurrencyDropdown from "./components/EventCurrencyDropdown.vue";
 
 export default {
 	name: "EventDetails",
@@ -463,7 +474,7 @@ export default {
         EventCard,
         EventDetailsCarousel,
         EventPageSkeleton,
-        EventCurrency,
+        EventCurrencyDropdown,
 	},
 	data() {
 		return {
@@ -1608,17 +1619,6 @@ export default {
                     font-size: 16px;
                     font-weight: bold;
                     display: inline;
-                    &::after {
-                        content: "";
-                        min-width: 4px;
-                        min-height: 4px;
-                        background: $secondary-color-50;
-                        display: inline-block;
-                        max-width: 4px;
-                        margin-inline: 8px;
-                        border-radius: 50%;
-                        margin-block: 3px;
-                    }
                 }
                 .sess-actions {
                     &:is(.desktop){

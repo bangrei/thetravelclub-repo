@@ -29,8 +29,12 @@
                 <span class="inline-icon primary material-icons">star</span>
                 <span class="inline-text primary">{{ item.ratingData?.ratingPoints }} from {{ item.ratingData?.reviewsList.length }} reviews</span>
             </div>
-            <div class="card-price">{{ item.price == 0 ? 'FREE' : convertCurrency(item.price) }}</div>
-            <event-currency v-if="conversions?.currencies?.length" :eventId="item.parent.id" :conversions="conversions" @onSelectedCurrency="onSelectedCurrency" />
+            <event-currency-dropdown 
+                :eventId="item.parent.id" 
+                :conversions="conversions" 
+                @onSelectedCurrency="onSelectedCurrency">
+                <div class="card-price">{{ item.price == 0 ? 'FREE' : convertCurrency(item.price) }}</div>
+            </event-currency-dropdown>
         </div>
     </div>
 </template>
@@ -40,12 +44,12 @@ import utility from "@/presentation/mixins/utility.js";
 import { isEmpty } from "lodash";
 import moment from 'moment-timezone';
 import EventCarousel from './EventCarousel.vue';
-import EventCurrency from "./EventCurrency.vue";
+import EventCurrencyDropdown from "./EventCurrencyDropdown.vue";
 export default {
     mixins: [utility],
     components: {
         EventCarousel,
-        EventCurrency,
+        EventCurrencyDropdown,
     },
     props: {
         event: {
@@ -192,13 +196,14 @@ export default {
     gap: 16px;
     flex-direction: column;
     border-radius: 24px;
-    overflow: hidden;
     border: 1px solid $secondary-color-20;
     line-height: normal;
     &:is(.unavailable){
         background: $secondary-color-30;
     }
     .card-img {
+        border-radius: 24px 24px 0 0;
+        overflow: hidden;
         aspect-ratio: 5/3;
         background: $secondary-color-20;
         img {
@@ -216,6 +221,7 @@ export default {
         gap: 4px;
         padding: 16px;
         background: $white;
+        border-radius: 0 0 24px 24px;
         .card-inline {
             display: flex;
             align-items: flex-start;
@@ -308,7 +314,6 @@ export default {
         .card-price {
             font-weight: bold;
             display: block;
-            width: 100%;
             padding: 10px 0;
             color: $secondary-color-100;
             font-size: 1.2em;
