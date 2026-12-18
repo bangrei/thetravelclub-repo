@@ -18,22 +18,25 @@
             <div class="card-inline">
                 <span class="inline-text">🗓 {{ startDateDisplay }}</span>
             </div>
-            <div class="card-inline">
+            <!-- <div class="card-inline">
                 <span class="inline-icon material-icons-outlined">timer</span>
                 <span class="inline-text">{{ timeDisplay }}</span>
-            </div>
+            </div> -->
             <div class="card-inline" style="margin-top: 6px;">
-                <span class="inline-text grayed">📍 {{ item?.location.string }}</span>
+                <span v-if="shortDescription" class="inline-text grayed" v-html="shortDescription"></span>
+                <span v-else class="inline-text grayed">📍 {{ item?.location.string }}</span>
             </div>
             <div class="card-inline" v-if="item.ratingData?.reviewsList.length">
                 <span class="inline-icon primary material-icons">star</span>
                 <span class="inline-text primary">{{ item.ratingData?.ratingPoints }} from {{ item.ratingData?.reviewsList.length }} reviews</span>
             </div>
-            <event-currency-dropdown 
+            <div class="card-price" v-if="item.price == 0">FREE</div>
+            <div class="card-price" v-else-if="!conversions?.currencies?.length">{{ convertCurrency(item.price) }}</div>
+            <event-currency-dropdown v-else
                 :eventId="item.parent.id" 
                 :conversions="conversions" 
                 @onSelectedCurrency="onSelectedCurrency">
-                <div class="card-price">{{ item.price == 0 ? 'FREE' : convertCurrency(item.price) }}</div>
+                <div class="card-price">{{ convertCurrency(item.price) }}</div>
             </event-currency-dropdown>
         </div>
     </div>
@@ -67,6 +70,11 @@ export default {
     computed: {
         conversions() {
             return this.eventCurrencyOptions(this.item?.parent);
+        },
+        shortDescription(){
+            let one = this.item.parent.extraFields.find((it) => it.property == 'shortDescription')
+            if(one) return one.value;
+            return '';
         },
         isHideRating(){
             return this.$store.getters.getHideRating == true;

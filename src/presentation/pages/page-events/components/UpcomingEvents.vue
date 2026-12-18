@@ -102,4 +102,11 @@ export default {
     overflow-x: auto;
   }
 }
+@media (min-width: 672px) and (max-width:1024px) {
+  .upcoming-events {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+}
 </style>
