@@ -84,13 +84,13 @@
                     </div>
                 </div>
                 <div class="activity">
-                    <div class="event-title">Itinerary</div>
                     <div class="event-desc-wrapper show-all" v-if="eventDetails?.description">
                         <div class="event-desc" ref="eventDesc" v-html="eventDetails.description"></div>
                         <div class="see-more" style="display:none;" v-if="eventDescOverflow">
                             <span @click="showDescAll = !showDescAll" class="see-more-text">...see {{ showDescAll ? 'less' : 'more' }}</span>
                         </div>
                     </div>
+                    <div class="event-title">Itinerary</div>
                     <div class="activity-content">
                         <div :class="['map-content', {'full-map': !itineraryList?.length}]">
                             <iframe
@@ -543,8 +543,21 @@ export default {
             return points.toFixed(1);
         },
         itineraryKeys() {
-            if (!this.eventDetails?.extraFields?.length) return [];
-            let one = this.eventDetails?.extraFields?.find((it) => it.property == 'itinerary');
+            let one = null;
+            if (!this.selectedSession?.extraFields?.length) {
+                let session = null;
+                for (let i = 0; i < this.eventSessions.length; i++) {
+                    for (let n = 0; n < this.eventSessions[i].items.length; n++) {
+                        if (this.eventSessions[i].items[n].extraFields?.length > 0) {
+                            session = this.eventSessions[i].items[n];
+                            break;
+                        }
+                    }
+                }
+                if(session) one = session.extraFields?.find((it) => it.property == 'itinerary');
+            } else {
+                one = this.selectedSession?.extraFields?.find((it) => it.property == 'itinerary');
+            }
             if (!one) return [];
             let keys = one?.value ? one.value.split(',').map((it) => it.trim()).filter((it) => it != '' || it != null) : [];
             return keys?.map((it) => it.toLowerCase());
