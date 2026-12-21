@@ -106,8 +106,13 @@ export default {
                 ...s,
                 parent: ev,
                 availability: s.endDate > today ? 1 : 0
-              }));
-              sessions = [...sessions, ...sess];
+              })).sort((a, b) => b.availability - a.availability);
+              let activeSessions = sess?.filter((it) => it.availability > 0);
+              if(activeSessions?.length > 0){
+                sessions.push(activeSessions[0]);
+              } else {
+                sessions.push(sess[0]);
+              }
             }
             this.events = sessions?.sort((a,b) => b.availability - a.availability);
           }
