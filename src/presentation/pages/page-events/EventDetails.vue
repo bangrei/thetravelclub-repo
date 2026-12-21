@@ -113,6 +113,21 @@
                         </div>
                     </div>
                 </div>
+                <div class="activity" v-if="activities?.length">
+                    <div class="event-title">Activities</div>
+                    <div class="activity-content">
+                        <div class="activity-wrapper">
+                            <div class="custom__block cols">
+                                <div class="custom__block__item" v-for="block in activities" :key="block.id">
+                                    <div class="custom__block__item__content">
+                                        <div class="custom__block__item__title" v-html="block.title"></div>
+                                        <div class="custom__block__item__body" v-html="block.body"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <div class="activity" v-if="inclusions?.length > 0">
                     <div class="event-title">Inclusions</div>
                     <div class="activity-content">
@@ -565,9 +580,9 @@ export default {
                         }
                     }
                 }
-                if(session) one = session.extraFields?.find((it) => it.property == 'itinerary');
+                if(session) one = session.extraFields?.find((it) => it.property.toLowerCase() == 'itinerary');
             } else {
-                one = this.selectedSession?.extraFields?.find((it) => it.property == 'itinerary');
+                one = this.selectedSession?.extraFields?.find((it) => it.property.toLowerCase() == 'itinerary');
             }
             if (!one) return [];
             let keys = one?.value ? one.value.split(',').map((it) => it.trim()).filter((it) => it != '' || it != null) : [];
@@ -645,27 +660,24 @@ export default {
             if(!this.selectedSession) return url;
             return `${url}&q=${encodeURIComponent(this.selectedSession.location.string)}`;
         },
-        inclusionKeys(){
-            if(!this.eventDetails?.extraFields?.length) return [];
-            let one = this.eventDetails?.extraFields?.find((it) => it.property == 'inclusions');
-            if(!one) return [];
-            let keys = one?.value ? one.value.split(',').map((it) => it.trim()).filter((it) => it != '' || it != null) : [];
-            return keys?.map((it) => it.toLowerCase());
-        },
         inclusions(){
-            let keys = this.inclusionKeys;
+            let keys = this.extraFieldAsKeys(['inclusions']);
             if(!keys?.length) return [];
             keys = keys.map((it) => it.toLowerCase());
             return this.eventDetails.customBlocks.filter((it) => {
                 return keys.includes(it.title.toLowerCase());
             })
         },
-        guidelines(){
-            let keys = this.inclusionKeys;
-            if(!keys?.length) return this.eventDetails.customBlocks;
+        activities(){
+            let keys = this.extraFieldAsKeys(['activities']);
             return this.eventDetails.customBlocks.filter((it) => {
-                return !keys.includes(it.title.toLowerCase());
+                return keys.includes(it.title.toLowerCase());
             })
+        },
+        guidelines(){
+            let keys = this.extraFieldAsKeys(['inclusions','activities']);
+            if(!keys?.length) return this.eventDetails.customBlocks;
+            return this.eventDetails.customBlocks.filter((it) => !keys.includes(it.title.toLowerCase()))
         },
         customFields(){
             if(!this.eventDetails?.customFields?.length) return [];
@@ -940,6 +952,13 @@ export default {
         }
     },
     methods: {
+        extraFieldAsKeys(props) {
+            if (!this.eventDetails?.extraFields?.length) return [];
+            let one = this.eventDetails?.extraFields?.find((it) => props.includes(it.property.toLowerCase()));
+            if (!one) return [];
+            let keys = one?.value ? one.value.split(',').map((it) => it.trim()).filter((it) => it != '' || it != null) : [];
+            return keys?.map((it) => it.toLowerCase());
+        },
         convertCurrency(value){
             if(this.selectedCurrency > -1){
                 let opt = this.conversions.currencies.find((x) => x.id == this.selectedCurrency);
