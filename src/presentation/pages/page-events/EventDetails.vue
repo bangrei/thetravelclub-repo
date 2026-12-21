@@ -118,7 +118,7 @@
                     <div class="activity-content">
                         <div class="activity-wrapper">
                             <div class="custom__block flex">
-                                <div class="custom__block__item start" v-for="block in activities" :key="block.id">
+                                <div :class="['custom__block__item start',{'column': !block.body}]" v-for="block in activities" :key="block.id">
                                     <div class="custom__block__item__content start">
                                         <div class="custom__block__item__title" v-html="block.title"></div>
                                         <div class="custom__block__item__body" v-html="block.body"></div>
@@ -3079,7 +3079,6 @@ export default {
                 &:is(.start){
                     gap: 20px;
                     display: inline-flex !important;
-                    flex-direction: row !important;
                     align-items: flex-start !important;
                 }
             }
