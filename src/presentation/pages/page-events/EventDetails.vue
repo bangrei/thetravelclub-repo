@@ -68,10 +68,11 @@
                                 <div class="start-price-info">
                                     <span class="start-price-label" v-if="eventDetailsInfo?.spots">{{ eventDetailsInfo.priceDisplay.sublabel }}</span>
                                     
-                                    <event-currency-dropdown v-if="eventDetailsInfo?.spots" :conversions="conversions"
+                                    <event-currency-dropdown v-if="conversions?.currencies?.length && eventDetailsInfo?.spots" :conversions="conversions"
                                         :eventId="'event_' + eventDetails.id" @onSelectedCurrency="onSelectedCurrency">
                                         <span class="start-price-value">{{ eventDetailsInfo.priceDisplay.label }}</span>
                                     </event-currency-dropdown>
+                                    <span class="start-price-value" v-else-if="eventDetailsInfo?.spots">{{ eventDetailsInfo.priceDisplay.label }}</span>
                                     <span class="start-price-value" v-else>Coming soon</span>
                                 </div>
                                 <small v-if="eventDetailsInfo?.spots">
@@ -229,12 +230,13 @@
                         </div>
                         <div>
                             <span class="sess-price" v-if="sess.price == 0">FREE</span>
-                            <event-currency-dropdown v-else
+                            <event-currency-dropdown v-else-if="conversions?.currencies?.length"
                                 :conversions="conversions"
                                 :eventId="'session_'+sess.id"
                                 @onSelectedCurrency="onSelectedCurrency">
                                 <span class="sess-price">{{ convertCurrency(sess.price) }}</span>
                             </event-currency-dropdown>
+                            <span class="sess-price with-node" v-else>{{ convertCurrency(sess.price) }}</span>
                             <span>{{ sess.name }}</span>
                         </div>
                         <div v-if="sess.isExpired">Unavailable</div>
@@ -1644,6 +1646,19 @@ export default {
                     font-size: 16px;
                     font-weight: bold;
                     display: inline;
+                    &:is(.with-node){
+                        &::after {
+                            content: "";
+                            min-width: 4px;
+                            min-height: 4px;
+                            background: $secondary-color-50;
+                            display: inline-block;
+                            max-width: 4px;
+                            margin-inline: 8px;
+                            border-radius: 50%;
+                            margin-block: 3px;
+                        }
+                    }
                 }
                 .sess-actions {
                     &:is(.desktop){
