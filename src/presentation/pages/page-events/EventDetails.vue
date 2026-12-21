@@ -117,11 +117,14 @@
                     <div class="event-title">Activities</div>
                     <div class="activity-content">
                         <div class="activity-wrapper">
-                            <div class="custom__block cols">
-                                <div class="custom__block__item" v-for="block in activities" :key="block.id">
-                                    <div class="custom__block__item__content">
+                            <div class="custom__block flex">
+                                <div class="custom__block__item start" v-for="block in activities" :key="block.id">
+                                    <div class="custom__block__item__content start">
                                         <div class="custom__block__item__title" v-html="block.title"></div>
                                         <div class="custom__block__item__body" v-html="block.body"></div>
+                                    </div>
+                                    <div class="custom__block__image" v-if="block.image">
+                                        <img :src="getImage(block.image, 'width=100')" :alt="block.title" />
                                     </div>
                                 </div>
                             </div>
@@ -151,14 +154,17 @@
                     <div class="event-title">Adventure Guidelines</div>
                     <div class="activity-content">
                         <div class="activity-wrapper">
-                            <div :class="['custom__block', {'cols': guidelines?.length <= 3}]">
+                            <div class="custom__block flex">
                                 <div 
-                                    class="custom__block__item" 
+                                    class="custom__block__item start" 
                                     v-for="block in guidelines"
                                     :key="block.id">
-                                    <div class="custom__block__item__content">
+                                    <div class="custom__block__item__content start">
                                         <div class="custom__block__item__title" v-html="block.title"></div>
                                         <div class="custom__block__item__body" v-html="block.body"></div>
+                                    </div>
+                                    <div class="custom__block__image" v-if="block.image">
+                                        <img :src="getImage(block.image, 'width=100')" :alt="block.title" />
                                     </div>
                                 </div>
                             </div>
@@ -1863,6 +1869,11 @@ export default {
         display: flex;
         flex-direction: column;
         gap: 20px;
+        &:is(.flex) {
+            display: flex;
+            gap: 20px;
+            justify-content: space-between;
+        }
         &__item {
             width: fit-content;
             display: inline-flex;
@@ -1914,10 +1925,23 @@ export default {
                     object-fit: contain;
                 }
             }
+            &:is(.start){
+                gap: 20px;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start !important;
+                &::before {
+                    display: none;
+                }
+            }
             &__content {
                 width: fit-content;
                 display: inline;
                 gap: 4px;
+                &:is(.start){
+                    max-width: 500px;
+                    overflow: hidden;
+                }
             }
             &__title {
                 font-weight: bold;
@@ -1925,6 +1949,15 @@ export default {
             }
             &__body {
                 text-align: left;
+            }
+        }
+        &__image {
+            width: 100%;
+            max-width: 400px;
+            img {
+                width: inherit;
+                object-fit: contain;
+                object-position: left;
             }
         }
     }
@@ -3042,6 +3075,14 @@ export default {
                 display: flex !important;
                 flex-direction: column !important;
             }
+            &__item {
+                &:is(.start){
+                    gap: 20px;
+                    display: inline-flex !important;
+                    flex-direction: row !important;
+                    align-items: flex-start !important;
+                }
+            }
         }
         .event-layout {
             flex-direction: row !important;
@@ -3143,6 +3184,12 @@ export default {
         .custom__block {
             &:is(.inline){
                 grid-template-columns: 1fr 1fr 1fr !important;
+            }
+            &__item {
+                &:is(.start){
+                    display: flex !important;
+                    flex-direction: column !important;
+                }
             }
         }
         .schedule__list {
