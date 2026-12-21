@@ -55,7 +55,7 @@ export default {
               let activeSessions = sess?.filter((it) => it.availability > 0);
               if (activeSessions?.length > 0) {
                 sessions.push(activeSessions[0]);
-              } else {
+              } else if(sess?.length > 0) {
                 sessions.push(sess[0]);
               }
             }
