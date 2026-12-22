@@ -1952,6 +1952,7 @@ export default {
                 display: flex;
                 flex-direction: column;
                 align-items: flex-start !important;
+                width: 100%;
                 &:is(.with-dot){
                     align-items: flex-start !important;
                 }
@@ -1964,7 +1965,7 @@ export default {
                 display: inline;
                 gap: 4px;
                 &:is(.start){
-                    max-width: 500px;
+                    max-width: 650px;
                     overflow: hidden;
                 }
             }
@@ -1979,6 +1980,8 @@ export default {
         &__image {
             width: 100%;
             max-width: 400px;
+            margin-left: auto;
+            margin-top: 24px;
             img {
                 width: inherit;
                 object-fit: contain;
