@@ -2012,7 +2012,6 @@ export default {
             align-items: center;
             justify-content: center;
             &:is(.single-img) {
-                aspect-ratio: 5/3;
                 width: 100%;
                 border-radius: 20px;
                 background: $secondary-color-20;
