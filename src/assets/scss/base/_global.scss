@@ -1722,7 +1722,36 @@ body {
   &::-webkit-scrollbar {
     height: 0 !important;
   }
+  .carousel__prev,
+  .carousel__next {
+    position: sticky !important;
+    top: auto !important;
+    transform: none !important;
+    z-index: 2;
+    flex-shrink: 0;
+    margin: 0;
+    background: transparent;
+  }
+  .carousel__prev {
+    left: 8px !important;
+    right: auto !important;
+    order: -1;
+  }
+  .carousel__next {
+    left: auto !important;
+    right: 8px !important;
+    order: 1;
+    margin-left: auto;
+  }
+  .carousel__icon {
+    background: $yellow-main;
+    min-width: 30px;
+    max-width: 30px;
+    min-height: 30px;
+    max-height: 30px;
+  }
   .thumbnail-item {
+    order: 0;
     min-height: 100px;
     aspect-ratio: 5/3;
     height: 100px;

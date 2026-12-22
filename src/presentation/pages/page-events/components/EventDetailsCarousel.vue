@@ -10,24 +10,17 @@
 			<img :class="['carousel-img', className]" :alt="content.id" :src="content.image"/>
 		</slide>
 		<template #addons v-if="contentLength > 1">
-			<!-- <navigation>
-				<template #next><span class="carousel__icon material-icons-outlined md-32">chevron_right</span></template>
-				<template #prev><span class="carousel__icon material-icons-outlined md-32">chevron_left</span></template>
-			</navigation> -->
 			<!-- <div class="pagination__custom">
 				<pagination />
 			</div> -->
-			<div class="thumbnail-img-pagination">
-				<button
-					v-for="(content, index) in contents"
-					:key="index"
-					class="thumbnail-item"
-					:class="{ active: currentSlide === index }"
-					@click="goToSlide(index)">
-					<img
-						:src="content.image"
-						:alt="`Thumbnail ${index}`"
-					/>
+			<div class="thumbnail-img-pagination" ref="thumbnailPagination">
+				<navigation>
+					<template #next><span class="carousel__icon material-icons-outlined md-24">chevron_right</span></template>
+					<template #prev><span class="carousel__icon material-icons-outlined md-24">chevron_left</span></template>
+				</navigation>
+				<button v-for="(content, index) in contents" :key="index" class="thumbnail-item"
+					:class="{ active: currentSlide === index }" @click="goToSlide(index)">
+					<img :src="content.image" :alt="`Thumbnail ${index}`" />
 				</button>
 			</div>
 		</template>
@@ -38,7 +31,7 @@
 import utility from "@/presentation/mixins/utility.js";
 import { isEmpty } from "lodash";
 import { reactive, ref } from "vue";
-import { Carousel, Slide } from 'vue3-carousel';
+import { Carousel, Slide, Navigation } from 'vue3-carousel';
 import 'vue3-carousel/dist/carousel.css';
 
 export default {
@@ -48,7 +41,7 @@ export default {
 		Carousel,
 		Slide,
 		// Pagination,
-		// Navigation,
+		Navigation,
 	},
     props: {
 		banners: {
@@ -90,6 +83,13 @@ export default {
 			if (!this.$refs.carousel) return;
 			this.$refs.carousel.data.config.autoplay = val;
 			this.$refs.carousel.restartCarousel();
+		},
+		currentSlide() {
+			this.$nextTick(() => {
+				requestAnimationFrame(() => {
+					this.scrollActiveThumbnailIntoView();
+				});
+			});
 		}
 	},
 	methods: {
@@ -99,6 +99,52 @@ export default {
         this.$refs.carousel.slideTo(index);
       }
     },
+		preventNavFocusScroll(event) {
+			event.preventDefault();
+		},
+		bindNavButtons() {
+			const container = this.$refs.thumbnailPagination;
+			if (!container) return;
+			container.querySelectorAll(".carousel__prev, .carousel__next").forEach((btn) => {
+				btn.addEventListener("mousedown", this.preventNavFocusScroll);
+			});
+		},
+		unbindNavButtons() {
+			const container = this.$refs.thumbnailPagination;
+			if (!container) return;
+			container.querySelectorAll(".carousel__prev, .carousel__next").forEach((btn) => {
+				btn.removeEventListener("mousedown", this.preventNavFocusScroll);
+			});
+		},
+		scrollActiveThumbnailIntoView() {
+			const container = this.$refs.thumbnailPagination;
+			if (!container) return;
+			const thumbs = container.querySelectorAll(".thumbnail-item");
+			const activeThumb = thumbs[this.currentSlide];
+			if (!activeThumb) return;
+
+			const prevBtn = container.querySelector(".carousel__prev");
+			const nextBtn = container.querySelector(".carousel__next");
+			const inset = 8;
+			const leftInset = (prevBtn?.offsetWidth || 0) + inset;
+			const rightInset = (nextBtn?.offsetWidth || 0) + inset;
+			const containerRect = container.getBoundingClientRect();
+			const thumbRect = activeThumb.getBoundingClientRect();
+			const visibleLeft = containerRect.left + leftInset;
+			const visibleRight = containerRect.right - rightInset;
+
+			if (thumbRect.left < visibleLeft) {
+				container.scrollBy({
+					left: thumbRect.left - visibleLeft,
+					behavior: "smooth",
+				});
+			} else if (thumbRect.right > visibleRight) {
+				container.scrollBy({
+					left: thumbRect.right - visibleRight,
+					behavior: "smooth",
+				});
+			}
+		},
 		resizeBannerHandler(){
       this.isDesktop = window.innerWidth >= 672;
 			this.slidesPerView = 1;
@@ -119,8 +165,15 @@ export default {
 			console.log(error);
 		}
 	},
+	mounted() {
+		this.$nextTick(() => {
+			this.bindNavButtons();
+			this.scrollActiveThumbnailIntoView();
+		});
+	},
 	beforeUnmount() {
 		this.isDestroyed = true;
+		this.unbindNavButtons();
 	}
 };
 </script>
@@ -210,6 +263,43 @@ export default {
 					margin: auto;
 				}
 			}
+		}
+	}
+
+	.thumbnail-img-pagination {
+		:deep(.carousel__prev),
+		:deep(.carousel__next) {
+			position: sticky !important;
+			top: auto !important;
+			transform: none !important;
+			z-index: 2;
+			flex-shrink: 0;
+			margin: 0;
+			background: transparent;
+		}
+
+		:deep(.carousel__prev) {
+			left: 8px !important;
+			right: auto !important;
+			order: -1;
+		}
+
+		:deep(.carousel__next) {
+			left: auto !important;
+			right: 8px !important;
+			order: 1;
+			margin-left: auto;
+		}
+		:deep(.carousel-icon){
+			background: $yellow-main;
+			min-width: 30px;
+			max-width: 30px;
+			min-height: 30px;
+			max-height: 30px;
+		}
+
+		.thumbnail-item {
+			order: 0;
 		}
 	}
 </style>
