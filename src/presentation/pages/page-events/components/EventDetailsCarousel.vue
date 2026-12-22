@@ -125,7 +125,7 @@ export default {
 
 			const prevBtn = container.querySelector(".carousel__prev");
 			const nextBtn = container.querySelector(".carousel__next");
-			const inset = 8;
+			const inset = 40;
 			const leftInset = (prevBtn?.offsetWidth || 0) + inset;
 			const rightInset = (nextBtn?.offsetWidth || 0) + inset;
 			const containerRect = container.getBoundingClientRect();
