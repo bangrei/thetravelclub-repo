@@ -3210,7 +3210,7 @@ export default {
         }
         .custom__block {
             &:is(.inline){
-                grid-template-columns: 1fr 1fr 1fr !important;
+                grid-template-columns: 1fr 1fr !important;
             }
             &__item {
                 &:is(.start){

@@ -182,8 +182,8 @@ export default {
 
 	.carousel-img {
 		width: 100%;
-		object-fit: cover;
-		aspect-ratio: 4/3;
+		object-fit: contain;
+		object-position: top;
 	}
 
 	.progress-con {

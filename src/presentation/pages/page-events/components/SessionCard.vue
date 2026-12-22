@@ -196,13 +196,12 @@ export default {
 
 <style scoped lang="scss">
 .card {
-    background: transparent;
+    background: $white;
     height: 100%;
     min-height: 400px;
     width: 100%;
     min-width: 300px;
     display: flex;
-    gap: 16px;
     flex-direction: column;
     border-radius: 24px;
     border: 1px solid $secondary-color-20;
@@ -217,8 +216,8 @@ export default {
         background: $secondary-color-20;
         img {
             width: 100%;
-            height: 100%;
-            object-fit: cover;
+            aspect-ratio: inherit;
+            object-fit: contain;
         }
     }
     .card-content {

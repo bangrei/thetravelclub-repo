@@ -198,7 +198,8 @@ export default {
 
 	.carousel-img {
 		width: 100%;
-		object-fit: cover;
+		object-fit: contain;
+		object-position: top;
 		aspect-ratio: 4/3;
 		&.square {
 			aspect-ratio: 5/3 !important;
