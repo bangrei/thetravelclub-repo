@@ -1755,9 +1755,8 @@ export default {
             align-items: center;
             justify-content: space-between;
             gap: 24px;
-            background: $white;
-            padding: 20px;
-            border-radius: 12px;
+            padding-bottom: 20px;
+            padding-top: 10px;
             .schedule-filter {
                 border-radius: 999px;
                 border: 1px solid $secondary-color-50;
@@ -1772,6 +1771,7 @@ export default {
                 input {
                     border: none;
                     outline: none;
+                    background: transparent;
                 }
                 &:is(.selection) {
                     position: relative;
@@ -1782,6 +1782,7 @@ export default {
                         z-index: 2;
                     }
                     select {
+                        background: transparent;
                         appearance: none;
                         -webkit-appearance: none;
                         -moz-appearance: none;
@@ -1798,7 +1799,7 @@ export default {
                         pointer-events: none;
                         height: 100%;
                         right: 0;
-                        background: $white;
+                        background: #f5f5f5 !important;
                         display: flex;
                         align-items: center;
                         gap: 6px;
@@ -3052,9 +3053,6 @@ export default {
         }
         .schedule__list {
             padding-inline: 60px !important;
-            &__filter {
-                padding: 12px;
-            }
             &__grid {
                 grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
                 &:is(.grid-header){
@@ -3260,9 +3258,6 @@ export default {
             }
         }
         .schedule__list {
-            &__filter {
-                padding: 20px !important;
-            }
             &__grid {
                 grid-template-columns: 1fr !important;
                 gap: 8px !important;
