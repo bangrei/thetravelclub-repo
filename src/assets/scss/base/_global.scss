@@ -1998,6 +1998,11 @@ body {
   animation: blinkText 1s ease-in-out infinite;
   -webkit-animation: blinkText 1s ease-in-out infinite;
 }
+.event-layout-image {
+  .carousel__viewport {
+    background: #ececec;
+  }
+}
 .product-carousel-container {
   padding-block: 24px;
   .carousel__viewport {
