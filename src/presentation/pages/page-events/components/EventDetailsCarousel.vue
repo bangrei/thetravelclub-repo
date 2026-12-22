@@ -237,7 +237,8 @@ export default {
 		width: 100%;
 		object-fit: contain;
 		object-position: top;
-		max-height: 550px;
+		max-height: 520px;
+		min-height: 500px;
 	}
 
 	.progress-con {
