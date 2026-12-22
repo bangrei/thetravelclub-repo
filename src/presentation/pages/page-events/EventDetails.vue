@@ -1911,16 +1911,17 @@ export default {
             }
             &:is(.with-icon) {
                 align-items: flex-start;
+                gap: 8px !important;
                 &::before {
-                    content: "check_box";
-                    color: $secondary-color-80;
+                    content: "done";
+                    color: $gold-dark;
                     min-width: 25px;
                     min-height: 25px;
-                    background: $white;
+                    background: transparent;
                     font-family: "Material Icons Outlined";
                     font-weight: normal;
                     font-style: normal;
-                    font-size: 28px;
+                    font-size: 20px;
                     letter-spacing: normal;
                     text-transform: none;
                     display: inline-block;
