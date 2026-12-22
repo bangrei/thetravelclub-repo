@@ -155,9 +155,8 @@
                     <div class="event-title">Guidelines</div>
                     <div class="activity-content">
                         <div class="activity-wrapper">
-                            <div class="custom__block flex">
-                                <div 
-                                    class="custom__block__item start with-dot" 
+                            <div class="custom__block inline">
+                                <div class="custom__block__item start with-dot" 
                                     v-for="block in guidelines"
                                     :key="block.id">
                                     <div :class="['custom__block__item__content', { 'start': block.image }]">
