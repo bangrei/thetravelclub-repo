@@ -1979,9 +1979,6 @@ export default {
         }
         &__image {
             width: 100%;
-            max-width: 400px;
-            margin-left: auto;
-            margin-top: 24px;
             img {
                 width: inherit;
                 object-fit: contain;
@@ -3111,6 +3108,11 @@ export default {
                         flex-direction: row !important;
                     }
                 }
+            }
+            &__image {
+                max-width: 400px;
+                margin-left: auto;
+                margin-top: 24px;
             }
         }
         .event-layout {
