@@ -51,7 +51,7 @@ export default {
                 ...s,
                 parent: ev,
                 availability: s.endDate > today ? 1 : 0,
-                multipleSessions: ev.sessions?.length > 0
+                multipleSessions: ev.sessions?.length > 1
               }));
               let activeSessions = sess?.filter((it) => it.availability > 0);
               if (activeSessions?.length > 0) {
