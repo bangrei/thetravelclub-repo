@@ -98,7 +98,7 @@ export default {
             let sessions = [];
             for(let n = 0; n < events.length; n++){
               let ev = events[n];
-              const eligible = this.eventProperty ? ev.extraFields?.some((f) => f.property == this.eventProperty && f.value == true) : true;
+              const eligible = this.eventProperty ? ev.extraFields?.some((f) => f.property.toLowerCase() == this.eventProperty.toLowerCase() && f.value == true) : true;
               if(!eligible) {
                 continue; // Skip this event if it doesn't have the required property
               }
