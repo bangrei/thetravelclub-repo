@@ -77,8 +77,8 @@ export default {
           enabled: true,
         },
         {
-          name: "Experiences & Accomodation",
-          link: "/experiences-and-accomodation",
+          name: "Experiences & Accommodation",
+          link: "/experiences-and-accommodation",
           image: "experiences",
           enabled: true,
         },

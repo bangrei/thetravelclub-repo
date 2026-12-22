@@ -49,7 +49,7 @@ const routes = [
     },
   },
   {
-    path: "/experiences-and-accomodation",
+    path: "/experiences-and-accommodation",
     name: "ExperiencesAccommodationPage",
     component: function () {
       return import("../presentation/pages/page-experiences/ExperiencesPage.vue");

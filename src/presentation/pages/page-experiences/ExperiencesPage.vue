@@ -21,7 +21,7 @@
             </div>
           </div>
         </div>
-        <EventsList eventProperty="enableExperienceAccomodation"/>
+        <EventsList eventProperty="enableExperienceaccommodation"/>
         <base-contact-us/>
       </div>
     </template>
