@@ -152,12 +152,12 @@
                     </div>
                 </div>
                 <div class="activity" v-if="guidelines?.length">
-                    <div class="event-title">Adventure Guidelines</div>
+                    <div class="event-title">Guidelines</div>
                     <div class="activity-content">
                         <div class="activity-wrapper">
                             <div class="custom__block flex">
                                 <div 
-                                    class="custom__block__item start" 
+                                    class="custom__block__item start with-dot" 
                                     v-for="block in guidelines"
                                     :key="block.id">
                                     <div :class="['custom__block__item__content', { 'start': block.image }]">
@@ -1907,6 +1907,7 @@ export default {
                     min-height: 8px;
                     border-radius: 50%;
                     background: $secondary-color-80;
+                    margin-top: 6px;
                 }
             }
             &:is(.with-icon) {
@@ -1938,7 +1939,7 @@ export default {
                 }
             }
             &:is(.with-image){
-                align-items: center !important;
+                align-items: flex-start !important;
                 img {
                     min-width: 50px;
                     max-width: 50px;
@@ -1952,7 +1953,10 @@ export default {
                 display: flex;
                 flex-direction: column;
                 align-items: flex-start !important;
-                &::before {
+                &:is(.with-dot){
+                    align-items: flex-start !important;
+                }
+                &:not(.with-dot)::before {
                     display: none;
                 }
             }
