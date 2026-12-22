@@ -154,10 +154,22 @@
                 <div class="activity" v-if="guidelines?.length">
                     <div class="event-title">Guidelines</div>
                     <div class="activity-content">
-                        <div class="activity-wrapper">
+                        <div class="activity-wrapper masonry">
                             <div class="custom__block">
-                                <div class="custom__block__item start with-dot" 
-                                    v-for="block in guidelines"
+                                <div class="custom__block__item masonry start with-dot" 
+                                    v-for="block in guidelinesSplit.odd"
+                                    :key="block.id">
+                                    <div :class="['custom__block__item__content', { 'start': block.image }]">
+                                        <div class="custom__block__item__title" v-html="block.title"></div>
+                                        <div class="custom__block__item__body" v-html="block.body"></div>
+                                    </div>
+                                    <div class="custom__block__image" v-if="block.image">
+                                        <img :src="getImage(block.image, 'width=100')" :alt="block.title" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="custom__block">
+                                <div class="custom__block__item masonry start with-dot" v-for="block in guidelinesSplit.even"
                                     :key="block.id">
                                     <div :class="['custom__block__item__content', { 'start': block.image }]">
                                         <div class="custom__block__item__title" v-html="block.title"></div>
@@ -687,6 +699,15 @@ export default {
             if(!keys?.length) return this.eventDetails.customBlocks;
             keys = keys.map((it) => it.toLowerCase());
             return this.eventDetails.customBlocks.filter((it) => !keys.includes(it.title.toLowerCase()))
+        },
+        guidelinesSplit(){
+            let odd = [];
+            let even = [];
+            for(let i = 0; i < this.guidelines.length;i++){
+                if((i+1) % 2 == 0) even.push(this.guidelines[i]);
+                else odd.push(this.guidelines[i])
+            }
+            return {odd, even};
         },
         customFields(){
             if(!this.eventDetails?.customFields?.length) return [];
@@ -1950,7 +1971,6 @@ export default {
             &:is(.start){
                 gap: 20px;
                 display: flex;
-                flex-direction: column;
                 align-items: flex-start !important;
                 width: 100%;
                 &:is(.with-dot){
@@ -3113,6 +3133,17 @@ export default {
                 max-width: 400px;
                 margin-left: auto;
                 margin-top: 24px;
+            }
+        }
+        .activity-wrapper {
+            &:is(.masonry) {
+                display: grid;
+                gap: 40px;
+                grid-template-columns: 1fr 1fr;
+                .custom__block {
+                    display: flex !important;
+                    flex-direction: column !important;
+                }
             }
         }
         .event-layout {
