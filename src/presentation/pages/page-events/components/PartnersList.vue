@@ -1,5 +1,5 @@
 <template>
-  <div class="partners-container">
+  <div class="partners-container" id="services">
     <div class="partners-list">
       <carousel ref="partnersCarousel" 
         :transition="500" 
