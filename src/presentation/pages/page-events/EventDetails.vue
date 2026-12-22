@@ -155,7 +155,7 @@
                     <div class="event-title">Guidelines</div>
                     <div class="activity-content">
                         <div class="activity-wrapper">
-                            <div class="custom__block inline">
+                            <div class="custom__block">
                                 <div class="custom__block__item start with-dot" 
                                     v-for="block in guidelines"
                                     :key="block.id">
