@@ -105,7 +105,8 @@ export default {
               let sess = ev.sessions?.map((s) => ({ 
                 ...s,
                 parent: ev,
-                availability: s.endDate > today ? 1 : 0
+                availability: s.endDate > today ? 1 : 0,
+                multipleSessions: ev.sessions?.length > 0
               })).sort((a, b) => b.availability - a.availability);
               let activeSessions = sess?.filter((it) => it.availability > 0);
               if(activeSessions?.length > 0){

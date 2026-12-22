@@ -90,6 +90,7 @@ export default {
         },
         startDateDisplay() {
             if (isEmpty(this.item)) return;
+            if(this.item.multipleSessions) return 'Multiple schedule';
             const startDate = moment.tz(this.item.startDate,'Asia/Singapore').format('MMM DD, YYYY');
             const endDate = moment.tz(this.item.endDate,'Asia/Singapore').format('MMM DD, YYYY');
             if(startDate == endDate) return startDate;
