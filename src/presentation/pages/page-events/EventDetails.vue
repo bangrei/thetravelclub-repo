@@ -255,7 +255,7 @@
                             {{ sess.spotLeft }} slot{{ sess.spotLeft > 1 ? 's' : '' }} 
                             <span class="text-mobile">available</span>
                         </div>
-                        <div v-else>
+                        <div class="available-text" v-else>
                             {{ sess.spotLeft > 0 ? 'Available' : 'Unavailable' }}
                         </div>
                         <div class="sess-actions mobile">
@@ -1732,6 +1732,13 @@ export default {
                     padding-inline: 4px;
                 }
             }
+            .available-text {
+                font-size: 0.85em;
+                padding: 4px 16px;
+                border-radius: 999px;
+                background: $yellow-main;
+                width: fit-content;
+            }
         }
         &__empty {
             width: 100%;
@@ -3089,6 +3096,12 @@ export default {
                         display: none;
                     }
                 }
+                .available-text {
+                    font-size: 1em;
+                    padding: 0;
+                    border-radius: 0;
+                    background: transparent;
+                }
             }
         }
         .activity {
@@ -3290,6 +3303,12 @@ export default {
                         display: block;
                         padding-inline: 4px;
                     }
+                }
+                .available-text {
+                    font-size: 0.85em !important;
+                    padding: 4px 16px !important;
+                    border-radius: 999px !important;
+                    background: $yellow-main !important;
                 }
             }
         }

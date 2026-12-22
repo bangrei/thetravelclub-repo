@@ -95,7 +95,7 @@ export default {
 				class: "accordion",
 			},
 			[
-				h("div", { class: `accordion__header ${this.noBorder ? "borderless" : ""}` }, [
+				h("div", { class: `accordion__header${this.noBorder ? " borderless" : ""}` }, [
 					h(
 						"div",
 						{ class: this.computeHeaderClasses.icon },
