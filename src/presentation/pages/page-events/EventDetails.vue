@@ -1973,11 +1973,11 @@ export default {
                 display: flex;
                 align-items: flex-start !important;
                 width: 100%;
-                &:is(.with-dot){
-                    align-items: flex-start !important;
-                }
-                &:not(.with-dot)::before {
-                    display: none;
+                &:not(.with-dot){
+                    flex-direction: column;
+                    &::before {
+                        display: none;
+                    }
                 }
             }
             &__content {
