@@ -678,6 +678,7 @@ export default {
         },
         activities(){
             let keys = this.extraFieldAsKeys(['activities']);
+            keys = keys.map((it) => it.toLowerCase());
             return this.eventDetails.customBlocks.filter((it) => {
                 return keys.includes(it.title.toLowerCase());
             })
@@ -685,6 +686,7 @@ export default {
         guidelines(){
             let keys = this.extraFieldAsKeys(['inclusions','activities']);
             if(!keys?.length) return this.eventDetails.customBlocks;
+            keys = keys.map((it) => it.toLowerCase());
             return this.eventDetails.customBlocks.filter((it) => !keys.includes(it.title.toLowerCase()))
         },
         customFields(){
@@ -962,9 +964,13 @@ export default {
     methods: {
         extraFieldAsKeys(props) {
             if (!this.eventDetails?.extraFields?.length) return [];
-            let one = this.eventDetails?.extraFields?.find((it) => props.includes(it.property.toLowerCase()));
+            let one = this.eventDetails?.extraFields?.filter((it) => props.includes(it.property.toLowerCase()));
             if (!one) return [];
-            let keys = one?.value ? one.value.split(',').map((it) => it.trim()).filter((it) => it != '' || it != null) : [];
+            let keys = [];
+            for(let i =0; i < one.length;i++){
+                let k = one[i]?.value ? one[i].value.split(',').map((it) => it.trim()).filter((it) => it != '' || it != null) : [];
+                if(k) keys = [...keys, ...k];
+            }
             return keys?.map((it) => it.toLowerCase());
         },
         convertCurrency(value){
