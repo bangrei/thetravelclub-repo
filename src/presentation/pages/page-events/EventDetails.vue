@@ -3094,8 +3094,10 @@ export default {
                 &:is(.start){
                     gap: 20px;
                     display: inline-flex !important;
-                    flex-direction: row !important;
                     align-items: flex-start !important;
+                    &:not(.column){
+                        flex-direction: row !important;
+                    }
                 }
             }
         }
