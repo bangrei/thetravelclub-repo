@@ -3241,6 +3241,8 @@ export default {
                 display: none;
             }
             &:not(.disabled){
+                border: 1px solid $white;
+                box-shadow: 0 2px 8px $white;
                 position: fixed;
                 left: 20px;
                 right: 20px;
@@ -3333,6 +3335,8 @@ export default {
                 bottom: 20px;
                 z-index: 100;
                 margin-inline: auto;
+                border: 1px solid $white;
+                box-shadow: 0 2px 8px $white;
             }
         }
     }
