@@ -42,7 +42,7 @@ export default {
   },
   data(){
     return {
-      pioneerImage: 'experiences-banner',
+      pioneerImage: 'pioneer-insurance',
       pioneerItems: [
         `Travel insurance isn’t everyone’s priority, but it might as well be.`,
         `Baggage loss, flight delays, trip cancellations, and even travel accidents resulting in medical treatments can definitely ruin any traveler’s much awaited adventure. It can also be time consuming and stress-inducing to navigate unforeseen circumstances when they happen. "Unforeseen" does not have to mean "unprepared".`,
