@@ -542,7 +542,6 @@ export default {
     width: 100%;
     max-width: 500px;
     display: flex;
-    overflow-x: auto;
     img {
       flex: 1;
       aspect-ratio: 4/3;
