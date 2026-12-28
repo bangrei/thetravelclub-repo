@@ -465,7 +465,7 @@ export default {
     flex-direction: column;
     gap: 10px;
     line-height: 22px;
-    background: $white-smokey;
+    background: $sand;
   }
   .newsletter-input {
     width: 100%;
@@ -485,6 +485,7 @@ export default {
     justify-content: flex-start;
     gap: 24px;
     &:is(.bg-darker){
+      padding: 100px 24px;
       background: $yellow-darker;
     }
   }
@@ -499,7 +500,7 @@ export default {
       border-radius: 999px;
       padding: 8px 32px;
       border: none;
-      background: $yellow-main;
+      background: $sand;
       color: $secondary-color-90;
       cursor: pointer;
       width: fit-content;
@@ -913,10 +914,10 @@ export default {
     flex-direction: row !important;
     &.stretch {
       .inline-content-item {
-        max-width: 50% !important;
+        flex: 1;
       }
       .inline-content-image {
-        flex: 1 !important;
+        flex: 2 !important;
         max-width: 100%;
       }
     }

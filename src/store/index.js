@@ -729,7 +729,7 @@ export default createStore({
     },
     getCurrencySymbol(state) {
       if (state.isHQ)
-        return state.headquarter.headquarter.currencySymbol || "PHP";
+        return state.headquarter?.headquarter?.currencySymbol || "PHP";
       return state.storeBrand ? state.storeBrand.currencySymbol : "PHP";
     },
     getProducts(state) {

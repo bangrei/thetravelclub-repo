@@ -44,24 +44,13 @@ export default {
   data(){
     return {
       brands: [
-        "Ascott.png",
+        "AccessTravel.png",
         "EtonHouse.png",
-        "GCash.png",
         "HenryHotel.png",
-        "Maya.png",
-        "MayaBlack.png",
         "PioneerInsurance.png",
         "PNB.png",
         "Spacetastic.png",
-        "Ascott.png",
-        "EtonHouse.png",
-        "GCash.png",
-        "HenryHotel.png",
-        "Maya.png",
-        "MayaBlack.png",
-        "PioneerInsurance.png",
-        "PNB.png",
-        "Spacetastic.png"
+        "Trafalgar.png",
       ],
       menu: [
         {
@@ -290,8 +279,8 @@ export default {
     justify-content: center;
     overflow-x: hidden;
     .menu-item {
-      flex: 1 1 calc(20% - 16px);
-      width: calc(20% - 16px);
+      flex: 1 1 calc(25% - 16px);
+      width: calc(25% - 16px);
       min-width: 0;
       max-width: 280px;
     }

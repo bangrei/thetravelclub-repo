@@ -46,7 +46,7 @@ export default {
   flex-direction: column;
   gap: 10px;
   line-height: 22px;
-  background: $white-smokey;
+  background: $sand;
 }
 .social-links {
   display: flex;
