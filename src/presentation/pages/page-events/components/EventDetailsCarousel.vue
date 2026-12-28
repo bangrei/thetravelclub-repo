@@ -238,7 +238,6 @@ export default {
 		object-fit: contain;
 		object-position: top;
 		max-height: 520px;
-		min-height: 500px;
 	}
 
 	.progress-con {
@@ -251,6 +250,9 @@ export default {
 	@media (min-width: 672px) {
 		.progress-con {
 			padding: 16px 7% !important;
+		}
+		.carousel-img {
+			min-height: 500px;
 		}
 	}
 	@media (max-width: 672px) {
