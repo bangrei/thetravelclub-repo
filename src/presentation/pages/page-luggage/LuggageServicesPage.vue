@@ -76,38 +76,38 @@ export default {
         {key: "store", name: "Drop-off Stores", wide: true, isLink: false, unwrap: false},
         {key: "address", name: "Address", wide: true, isLink: false, unwrap: false},
         {key: "contact", name: "Contact", wide: false, isLink: false, unwrap: true},
-        {key: "socialMedia", name: "Social Media", wide: false, isLink: false, unwrap: false},
+        // {key: "socialMedia", name: "Social Media", wide: false, isLink: false, unwrap: false},
       ],
       tableContent: [
         {
           store: "The Travel Club+ Trinoma",
           address: "2099B and 2100B Level 2 NTDCC TriNoma Edsa Corner North, Quezon City",
           contact: "0976-571-4437",
-          socialMedia: "https://facebook.com/TheTravelBuddyTrinoma",
+          // socialMedia: "https://facebook.com/TheTravelBuddyTrinoma",
         },
         {
           store: "The Travel Club+ Power Plant",
           address: "25R 2nd Level, Rockwell Center, Amapola St. cor Estrella St., Makati City",
           contact: "(02) 8901-1325",
-          socialMedia: "http://facebook.com/TheTravelBuddyRockwell",
+          // socialMedia: "http://facebook.com/TheTravelBuddyRockwell",
         },
         {
           store: "The Travel Club Estancia",
           address: "Lower Floor Unit B1-035, Estancia Capitol Commons Meralco Ave. Cor. Shaw Blvd, Oranbo, Meralco Ave. Pasig City, Metro Manila",
           contact: "(02) 8242-1056",
-          socialMedia: "http://facebook.com/TheTravelBuddyEstancia",
+          // socialMedia: "http://facebook.com/TheTravelBuddyEstancia",
         },
         {
           store: "The Travel Club Festival Mall",
           address: "2009A 2nd level, Festival Supermall, Filinvest Corporate City, Alabang, Muntinlupa City",
           contact: "(02) 8478-6084",
-          socialMedia: "http://facebook.com/TheTravelBuddyFestivalMall",
+          // socialMedia: "http://facebook.com/TheTravelBuddyFestivalMall",
         },
         {
           store: "The Travel Club Eastwood",
           address: "Level 3 Eastwood Mall, Eastwood Avenue, Eastwood City Cyberpark, E. Rodriguez Jr. Ave., (C-5) Bagumbayan, Quezon City 1110",
           contact: "(02) 8234-9677",
-          socialMedia: "",
+          // socialMedia: "",
         },
       ]
     }
