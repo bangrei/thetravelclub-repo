@@ -9,7 +9,13 @@
         </ul>
       </div>
       <div class="inline-content-image">
-        <PersonalizeCarousel :images="banners"/>
+        <img class="plain-img" v-if="banners?.length > 0 && usePlainImage"
+          :alt="imageAlt(banners[0])"
+          :src="imageSrc(banners[0])"
+          :srcset="imageSrcset(banners[0])"
+          sizes="(max-width: 671px) 100vw, 50vw"
+        />
+        <PersonalizeCarousel v-else :images="banners"/>
       </div>
     </div>
   </div>
@@ -38,10 +44,38 @@ export default {
       type: Boolean,
       default: false
     },
+    usePlainImage: {
+      type: Boolean,
+      default: false,
+    }
+  },
+  methods: {
+    imageAlt(item) {
+      if (item && typeof item === "object") return item.alt || "image";
+      return "image";
+    },
+    imageSrc(item) {
+      if (item && typeof item === "object") return item.src;
+      return item;
+    },
+    imageSrcset(item) {
+      if (item && typeof item === "object") return item.srcset || null;
+      return null;
+    },
   }
 }
 </script>
 <style scoped lang="scss">
+.plain-img {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: max-content !important;
+  aspect-ratio: 4 / 3;
+  -o-object-fit: cover !important;
+  object-fit: cover !important;
+  display: block;
+  mix-blend-mode: multiply;
+}
 .inline-content-wrapper {
   padding: 32px 24px;
   width: 100%;
@@ -119,6 +153,10 @@ export default {
   }
 }
 @media (min-width: 672px) {
+  .plain-img {
+    max-width: calc(100% - 150px) !important;
+    margin-left: 75px;
+  }
   .inline-content-wrapper {
     padding-inline: 7% !important;
   }
@@ -148,8 +186,15 @@ export default {
   }
 }
 @media (min-width: 672px) and (max-width: 1024px) {
+  .plain-img {
+    max-width: 100% !important;
+    margin-left: 0px !important;
+  }
   .inline-content {
     flex-direction: column !important;
+    &:is(.reverse) {
+      transform: translateX(0px) !important;
+    }
   }
 }
 </style>

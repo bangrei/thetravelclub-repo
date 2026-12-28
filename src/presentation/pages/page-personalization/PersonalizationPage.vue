@@ -34,13 +34,13 @@
             <StoresTable :table-content="tableContent" :table-header="tableHeader"/>
           </div>
           <div class="pr-title">Cricut Printing</div>
-          <PersonalizeItem :banners="cricutBanners" :title="cricutTitle" :howItems="cricutItems"/>
+          <PersonalizeItem :usePlainImage="true" :banners="cricutBanners" :title="cricutTitle" :howItems="cricutItems"/>
           <div class="pr-title">Heat Press Printing</div>
-          <PersonalizeItem reversed :banners="heatPressBanners" :title="heatPressTitle" :howItems="heatPressItems"/>
+          <PersonalizeItem :usePlainImage="true" reversed :banners="heatPressBanners" :title="heatPressTitle" :howItems="heatPressItems"/>
           <div class="pr-title">Leather Monogramming</div>
-          <PersonalizeItem :banners="monogramBanners" :title="monogramTitle" :howItems="monogramItems"/>
+          <PersonalizeItem :usePlainImage="true" :banners="monogramBanners" :title="monogramTitle" :howItems="monogramItems"/>
           <div class="pr-title">Embroidery</div>
-          <PersonalizeItem reversed :banners="embroideryBanners" :title="embroideryTitle" :howItems="embroideryItems"/>
+          <PersonalizeItem :usePlainImage="true" reversed :banners="embroideryBanners" :title="embroideryTitle" :howItems="embroideryItems"/>
           <base-contact-us/>
         </div>
       </div>
@@ -110,7 +110,7 @@ export default {
         },
       ],
       cricutTitle: "Create precision-cut decals from custom designs or text for a quick and easy way to personalize items like water bottles, mugs, tablets, and more. Materials and colors for adhesive vinyls are subject to availability.",
-      cricutBanners: ["souvenir-4","souvenir-4"].map((name) => ({
+      cricutBanners: ["souvenir-cricut","souvenir-cricut"].map((name) => ({
         ...responsiveImage(name),
         alt: "Cricut Printing",
         sizes: "(max-width: 671px) 100vw, (max-width: 1024px) 50vw, 33vw",
@@ -133,7 +133,7 @@ export default {
         "Finish: After a brief cooling period, the backing is removed, and your personalized item is ready for use"
       ],
       monogramTitle: "Permanently etch symbols, names, or initials on small leather goods like luggage tags or keychains for a more elevated, subtle approach to personalization. For leather types and colors compatible with our engraving equipment, please consult at any The Travel Club+ branches. ",
-      monogramBanners: ["souvenir-2","souvenir-2"].map((name) => ({
+      monogramBanners: ["souvenir-leather","souvenir-leather"].map((name) => ({
         ...responsiveImage(name),
         alt: "Leather Monogramming",
         sizes: "(max-width: 671px) 100vw, (max-width: 1024px) 50vw, 33vw",
@@ -145,7 +145,7 @@ export default {
         "Clean: The item is wiped down to remove any residue, leaving a clean, professional finish"
       ],
       embroideryTitle: "Customize Spacetastic packing cubes and organizers through The Travel Club Concierge. For  orders and inquiries, please consult at any The Travel Club+ branches.",
-      embroideryBanners: ["souvenir-6","souvenir-6"].map((name) => ({
+      embroideryBanners: ["souvenir-embroidery","souvenir-embroidery"].map((name) => ({
         ...responsiveImage(name),
         alt: "Leather Monogramming",
         sizes: "(max-width: 671px) 100vw, (max-width: 1024px) 50vw, 33vw",

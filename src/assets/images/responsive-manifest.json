@@ -142,5 +142,20 @@
     640,
     1280,
     1920
+  ],
+  "souvenir-leather": [
+    640,
+    768,
+    1080
+  ],
+  "souvenir-cricut": [
+    640,
+    768,
+    1080
+  ],
+  "souvenir-embroidery": [
+    640,
+    768,
+    1080
   ]
 }
