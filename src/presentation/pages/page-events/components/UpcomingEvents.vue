@@ -109,6 +109,8 @@ export default {
   gap: 24px;
   align-items: flex-start;
   justify-content: flex-start;
+  background: $sand;
+  padding-block: 32px;
 }
 .upcoming-events-nav {
   padding-inline: 24px;
