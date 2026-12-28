@@ -275,12 +275,9 @@ export default {
 @media (min-width: 1025px) {
   .partners-menu {
     padding-inline: 7%;
-    flex-wrap: wrap;
-    justify-content: center;
-    overflow-x: hidden;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     .menu-item {
-      flex: 1 1 calc(25% - 16px);
-      width: calc(25% - 16px);
       min-width: 0;
       max-width: 280px;
     }
