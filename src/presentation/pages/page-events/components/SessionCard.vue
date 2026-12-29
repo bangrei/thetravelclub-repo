@@ -5,7 +5,6 @@
                 alt="TTC event" 
                 :src="getImage(item?.parent.banners[0].id)"/>
             <event-carousel v-if="item?.parent.banners.length > 1"
-                className="square"
                 :banners="item?.parent.banners"
             />
         </div>
@@ -212,7 +211,7 @@ export default {
     .card-img {
         border-radius: 24px 24px 0 0;
         overflow: hidden;
-        aspect-ratio: 5/3;
+        aspect-ratio: 4/3;
         background: $secondary-color-20;
         img {
             width: 100%;
