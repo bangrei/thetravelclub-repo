@@ -95,7 +95,7 @@ ul {
 
 .pr-banner {
   width: 100%;
-  aspect-ratio: 5/4;
+  aspect-ratio: 5/2;
   background: black;
   position: relative;
   display: flex;
@@ -140,10 +140,12 @@ ul {
     color: $white;
 
     .pr-banner-text {
-      font-size: 20px;
+      font-size: 16px;
       display: block;
       margin-bottom: 24px;
       line-height: 28px;
+      max-width: calc(100% - 50px);
+      margin-inline: auto;
     }
   }
 }
@@ -197,14 +199,18 @@ iframe {
   }
   .pr-banner {
     .pr-banner-content {
-      padding-inline: 7% !important;
+      .pr-banner-text {
+        font-size: 24px;
+        line-height: 40px;
+        max-width: 500px;
+      }
     }
   }
 }
 
 @media (min-width: 672px) and (max-width: 1024px) {
   .pr-banner {
-    aspect-ratio: 16/9;
+    aspect-ratio: 5/2;
   }
 }
 
