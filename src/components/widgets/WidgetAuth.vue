@@ -45,13 +45,6 @@
     </div>
     <div class="auth-content mobile-view">
       <div class="nav-elems">
-        <div
-          class="nav-elem"
-          :class="{ active: activeNav == 'checkout' }"
-          @click="checkOut">
-          <span class="material-icons-outlined">shopping_cart</span>
-          <span class="cart-count">{{ countCart }}</span>
-        </div>
         <div class="nav-elem burger-menu mobile-view" @click="toggleDropdown">
           <span class="material-icons-outlined">menu</span>
         </div>
@@ -99,13 +92,13 @@
               </div>
               <span class="dropdown-nav-icon material-icons">chevron_right</span>
             </div>
-            <div class="dropdown-item" @click="gotoPage('Settings')">
+            <div v-if="!isGuestCustomer" class="dropdown-item" @click="gotoPage('Settings')">
               <div class="dropdown-li">
                 <span>Account Settings</span>
               </div>
               <span class="dropdown-nav-icon material-icons">chevron_right</span>
             </div>
-            <div class="dropdown-item" @click="logout">
+            <div v-if="!isGuestCustomer" class="dropdown-item" @click="logout">
               <div class="dropdown-li">
                 <span class="material-icons-outlined">logout</span>
                 <span>Log out</span>
