@@ -8,6 +8,8 @@
       <div class="pr-container white-smokey">
         <div class="pr-banner">
           <base-responsive-image class="pr-image" name="receipt-storage-banner" alt="Insurance" sizes="100vw" loading="eager" />
+          <base-responsive-image class="pr-image mobile-view" name="receipt-storage-thumbnail" alt="Insurance" sizes="100vw"
+            loading="eager" />
           <div class="pr-banner-content">
             <div class="pr-banner-text short">Receipt storage, simplified.</div>
             <div class="pr-banner-text">
@@ -95,7 +97,7 @@ ul {
 
 .pr-banner {
   width: 100%;
-  aspect-ratio: 5/2;
+  aspect-ratio: 5/3;
   background: black;
   position: relative;
   display: flex;
@@ -124,6 +126,9 @@ ul {
     inset: 0;
     pointer-events: none;
     z-index: 0;
+    &:not(.mobile-view) {
+      display: none;
+    }
   }
 
   .pr-banner-content {
@@ -190,6 +195,14 @@ iframe {
   border-radius: 3px;
 }
 @media (min-width:672px) {
+  .pr-image {
+    &:is(.mobile-view){
+      display: none;
+    }
+    &:not(.mobile-view) {
+      display: block !important;
+    }
+  }
   .receipt-body {
     padding-inline: 7%;
   }
