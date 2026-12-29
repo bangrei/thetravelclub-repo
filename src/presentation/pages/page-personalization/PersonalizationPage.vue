@@ -5,7 +5,7 @@
       <base-nav-content />
     </template>
     <template v-slot:body>
-      <div class="pr-container white-smokey">
+      <div class="pr-container">
         <div class="pr-banner">
           <base-responsive-image
             class="pr-image"
@@ -168,6 +168,7 @@ export default {
   gap: 24px;
   align-items: flex-start;
   justify-content: flex-start;
+  background: $sand;
 }
 .pr-banner {
   width: 100%;

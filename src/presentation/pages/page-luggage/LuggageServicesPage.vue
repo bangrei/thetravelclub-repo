@@ -121,7 +121,7 @@ export default {
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-start;
-  background: $yellow-darker;
+  background: $sand;
 }
 .luggage-banner-wrapper {
   width: 100%;

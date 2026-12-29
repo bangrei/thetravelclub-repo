@@ -1,5 +1,5 @@
 <template>
-  <layout-variant-two :show-loading-screen="loading">
+  <layout-variant-two :show-loading-screen="false">
     <template v-slot:header>
       <base-nav-secondary />
       <base-nav-content />
@@ -20,7 +20,7 @@
             </picture>
           </div>
         </div>
-        <div class="white-smokey">
+        <div class="white-smokey sand">
           <PartnersList/>
           <UpcomingEvents/>
           <div class="inline-content-wrapper">
@@ -100,7 +100,7 @@ export default {
       banners: [],
       orderBanners: [],
       customer: {},
-      loading: false,
+      loading: true,
       eventNavs: [],
       activeEvent: null,
       events: [],
@@ -370,7 +370,12 @@ export default {
 
 <style scoped lang="scss">
 .white-smokey {
-  background: $white-smokey;
+  &:not(.sand) {
+    background: $white-smokey;
+  }
+  &:is(.sand){
+    background: $sand;
+  }
   padding-bottom: 24px;
   width: 100%;
   display: flex;

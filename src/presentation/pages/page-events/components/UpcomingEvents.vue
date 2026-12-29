@@ -1,7 +1,22 @@
 <template>
-  <div class="upcoming-events-container">
-    <div class="upcoming-events-nav">
-      <h2 class="upcoming-events-title" v-if="events?.length">Your next travel awaits</h2>
+  <div :class="['upcoming-events-container', {'active': events?.length}]">
+    <div class="events-loading-container" v-if="loadingArray?.length">
+      <div class="events-loading-header">
+        <div class="events-loading-title bone"></div>
+        <div class="events-loading-nav bone"></div>
+      </div>
+      <div class="events-loading-shimmer">
+        <div class="event-loading-card" v-for="n in loadingArray" :key="n">
+          <div class="event-loading-image bone"></div>
+          <div class="event-loading-line bone"></div>
+          <div class="event-loading-line bone short"></div>
+          <div class="event-loading-line bone"></div>
+          <div class="event-loading-line bone short"></div>
+        </div>
+      </div>
+    </div>
+    <div class="upcoming-events-nav" v-if="events?.length">
+      <h2 class="upcoming-events-title">Your next travel awaits</h2>
       <router-link to="/experiences-and-accommodation">See more <i class="material-icons">chevron_right</i></router-link>
     </div>
     <div class="upcoming-events">
@@ -27,6 +42,14 @@ export default {
     return {
       events: [],
       loading: true
+    }
+  },
+  computed: {
+    loadingArray(){
+      if(this.loading){
+        return Array.from({ length: 4 }, (_, index) => index);
+      }
+      return [];
     }
   },
   methods: {
@@ -81,6 +104,87 @@ export default {
 }
 </script>
 <style scoped lang="scss">
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+@-webkit-keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+.bone {
+  background: linear-gradient(90deg,
+      $secondary-color-40 25%,
+      $secondary-color-30 37%,
+      $secondary-color-40 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+  -webkit-animation: shimmer 1.4s ease infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bone {
+    animation: none;
+  }
+}
+.events-loading-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-inline: 20px;
+  .events-loading-header {
+    padding-top: 30px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    .events-loading-title {
+      width: 350px;
+      max-width: 100%;
+      height: 28px;
+      border-radius: 999px;
+    }
+    .events-loading-nav {
+      width: 120px;
+      height: 16px;
+      border-radius: 999px;
+    }
+  }
+  .events-loading-shimmer {
+    display: grid;
+    gap: 20px;
+  }
+  .event-loading-card {
+    border-radius: 24px 24px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+    .event-loading-image {
+      width: 100%;
+      aspect-ratio: 4/3;
+    }
+    .event-loading-line {
+      width: 100%;
+      border-radius: 999px;
+      height: 14px;
+      &:is(.short){
+        max-width: 150px;
+      }
+    }
+  }
+}
 .upcoming-events-nav {
   width: 100%;
   display: flex;
@@ -110,7 +214,9 @@ export default {
   align-items: flex-start;
   justify-content: flex-start;
   background: $sand;
-  padding-block: 32px;
+  &:is(.active){
+    padding-block: 32px;
+  }
 }
 .upcoming-events-nav {
   padding-inline: 24px;
@@ -126,7 +232,8 @@ export default {
   padding-bottom: 16px;
 }
 @media (min-width: 672px) {
-  .upcoming-events-nav {
+  .upcoming-events-nav,
+  .events-loading-container {
     padding-inline: 7%;
   }
   .upcoming-events {
@@ -134,12 +241,18 @@ export default {
     flex-direction: row;
     overflow-x: auto;
   }
+  .events-loading-shimmer {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
 }
 @media (min-width: 672px) and (max-width:1024px) {
   .upcoming-events {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 24px;
+  }
+  .events-loading-shimmer {
+    grid-template-columns: 1fr 1fr !important;
   }
 }
 </style>
