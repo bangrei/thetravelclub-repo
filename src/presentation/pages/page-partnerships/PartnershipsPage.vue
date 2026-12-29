@@ -5,7 +5,7 @@
       <base-nav-content />
     </template>
     <template v-slot:body>
-      <div class="pr-container white-smokey">
+      <div class="pr-container white-smokey sand">
         <div class="pr-banner">
           <base-responsive-image
             class="pr-image"
@@ -124,6 +124,9 @@ export default {
 }
 </script>
 <style scoped lang="scss">
+.sand {
+  background: $sand !important;
+}
 iframe {
   width: 100%;
   height: 100%;
