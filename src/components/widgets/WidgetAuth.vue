@@ -10,6 +10,43 @@
         </div>
       </div>
     </div>
+    <div class="auth-content desktop-view" v-else>
+      <div class="nav-elems">
+        <div class="nav-elem burger-menu desktop-view" @click="toggleDropdown">
+          <span class="material-icons-outlined">account_circle</span>
+        </div>
+      </div>
+      <div :class="['dropdown', { 'active': showDropdown }]">
+        <div class="dropdown-overlay" @click="toggleDropdown"></div>
+        <div class="dropdown-wrapper">
+          <div class="dropdown-header">
+            <div class="user-avatar" v-if="!isGuestCustomer">{{ avatarIcon(customerData?.firstName) }}</div>
+            <div class="user-info" v-if="!isGuestCustomer">
+              <span class="user-name">{{ customerData?.firstName }}</span>
+              <span class="user-email">{{ customerData?.email }}</span>
+            </div>
+            <div class="close-dropdown" @click="toggleDropdown">&times;</div>
+          </div>
+          <div class="dropdown-body">
+            <div class="dropdown-item" @click="gotoPage('Settings')">
+              <div class="dropdown-li">
+                <span class="material-icons-outlined">person</span>
+                <span>Account Settings</span>
+              </div>
+              <span class="dropdown-nav-icon material-icons">chevron_right</span>
+            </div>
+            <div class="dropdown-item" @click="logout">
+              <div class="dropdown-li">
+                <span class="material-icons-outlined">logout</span>
+                <span>Log out</span>
+              </div>
+              <span class="dropdown-nav-icon material-icons">chevron_right</span>
+            </div>
+          </div>
+          <div class="dropdown-footer"></div>
+        </div>
+      </div>
+    </div>
     <div class="auth-content mobile-view">
       <div class="nav-elems">
         <div
@@ -66,8 +103,12 @@
               </div>
               <span class="dropdown-nav-icon material-icons">chevron_right</span>
             </div>
-
-
+            <div class="dropdown-item" @click="gotoPage('Settings')">
+              <div class="dropdown-li">
+                <span>Account Settings</span>
+              </div>
+              <span class="dropdown-nav-icon material-icons">chevron_right</span>
+            </div>
             <div class="dropdown-item" @click="logout">
               <div class="dropdown-li">
                 <span class="material-icons-outlined">logout</span>
@@ -155,6 +196,8 @@ export default {
 .cart-elem {
   cursor: pointer;
   position: relative;
+  color: $white;
+  text-decoration: none;
 }
 .cartitem-count {
   position: absolute;
@@ -282,7 +325,6 @@ export default {
           color: $white;
           font-weight: bolder;
           font-size: 1.5em;
-          padding-top: 4px;
         }
         .user-info {
           pointer-events: none;
