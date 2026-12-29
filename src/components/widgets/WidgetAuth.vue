@@ -159,6 +159,9 @@ export default {
     },
   },
   methods: {
+    logout(){
+      this.$emit('logout');
+    },
     toggleDropdown() {
       this.showDropdown = !this.showDropdown;
       if (!this.showDropdown) return;

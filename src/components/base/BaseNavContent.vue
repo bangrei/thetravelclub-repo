@@ -30,7 +30,8 @@
     <WidgetAuth v-if="!overrideNavs" 
       :customer="customer" 
       :flexEnd="!overrideNavs" 
-      :isGuestCustomer="isGuestCustomer()"/>
+      :isGuestCustomer="isGuestCustomer()"
+      @logout="doLogout"/>
   </div>
 </template>
 
@@ -128,6 +129,9 @@ export default {
       if (!this.showDropdown) return;
       this.customer = this.$store.getters.getCustomer;
     },
+    doLogout(){
+      this.logout();
+    }
   },
   created() {
     let self = this;
