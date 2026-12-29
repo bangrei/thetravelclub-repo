@@ -75,10 +75,7 @@
 </template>
 
 <script>
-import { homeService } from "@/bloc/services";
 import LayoutVariantTwo from "@/components/layout/LayoutVariantTwo.vue";
-import utility from "@/presentation/mixins/utility.js";
-import { isEmpty } from "lodash";
 import ActivitiesCarousel from "./components/ActivitiesCarousel.vue";
 import PartnersList from "./components/PartnersList.vue";
 import UpcomingEvents from "./components/UpcomingEvents.vue";
@@ -87,7 +84,6 @@ import { responsiveImage } from "@/utils/responsiveImage";
 
 export default {
   name: "EventsPage",
-  mixins: [utility],
   components: {
     LayoutVariantTwo,
     ActivitiesCarousel,
@@ -101,80 +97,13 @@ export default {
       orderBanners: [],
       customer: {},
       loading: true,
-      eventNavs: [],
-      activeEvent: null,
-      events: [],
-      activeFooterNavId: 1,
       scrollTop: 0,
       isDesktop: false,
-      filteredEvents: [],
       isDestroyed: false,
-      years: [],
-      selectedYear: null,
-      selectedMonth: null,
-      selectedCategory: "",
-      categories: [],
-      mappedCategories: [],
-      nudges: [],
-      selectedTagNames: [],
-      isForYou: false,
-      feedNavs: [
-        {
-          id: 0,
-          name: "Gear Guides",
-          icon: "backpack",
-          isActive: true,
-        },
-        {
-          id: 1,
-          name: "Skills",
-          icon: "hardware",
-          isActive: false,
-        },
-        {
-          id: 2,
-          name: "Checklists",
-          icon: "checklist",
-          isActive: false,
-        },
-      ],
-      activeFeed: null,
       loadingData: false,
-      validNudges: [],
     };
   },
-  watch: {
-    activeFeed() {
-      this.retrieveNudges();
-    },
-  },
   computed: {
-    showFeeds() {
-      return this.activeFooterNavId == 1;
-    },
-    allNudgesRead() {
-      return isEmpty(this.nudges.filter((it) => it.status == "NOT_READ"));
-    },
-    fillerNudges() {
-      return this.nudgeColumns(this.validNudges).length < 3 && this.isDesktop
-        ? 3 - this.nudgeColumns(this.validNudges).length
-        : 0;
-    },
-    videBanner() {
-      let video = require("@/assets/video/hydro-video-banner.mp4");
-      let hq = this.$store.getters.getHeadquarter;
-      if (hq?.app?.properties?.videoBanner) {
-        video = hq?.app?.properties?.videoBanner;
-      }
-      return video;
-    },
-    welcomeMessage() {
-      let name = !isEmpty(this.customer)
-        ? this.customer.firstName[0].toUpperCase() +
-          this.customer.firstName.substring(1).toLowerCase()
-        : "";
-      return `${homeService.getDayGreeting()},<br>${name}`;
-    },
     homeBannerMobile() {
       return responsiveImage("ttc-homebanner-mobile-2");
     },
@@ -217,130 +146,6 @@ export default {
         sizes: souvenirSizes,
       }));
     },
-    stateFeed(feed) {
-      this.$store.dispatch("setStateFeedsPage", {
-        currentTab: feed || null,
-        scrollTop: this.scrollTop,
-        scrollLeft: this.scrollLeft,
-        isForYou: this.isForYou,
-      });
-    },
-    handleFeedClick(feed) {
-      console.log("feed: ", feed);
-      this.isForYou = false;
-      this.feedNavs.map((it) => (it.isActive = false));
-      this.activeFeed = feed;
-      if (!feed) return;
-      this.feedNavs.find((it) => it.id == feed.id).isActive = true;
-      this.stateFeed(feed);
-      this.setValidNudges();
-    },
-    nudgeClicked(nudge) {
-      console.log("nudgeClicked");
-      let pageToGo = "";
-      switch (nudge.type) {
-        case "QUESTIONNAIRE":
-          pageToGo = "SurveyPage";
-          break;
-        case "ARTICLE":
-          pageToGo = "ArticlePage";
-          break;
-        case "SURPRISE":
-          pageToGo = "SurprisePage";
-          break;
-      }
-
-      if (pageToGo) {
-        this.$router.push({
-          name: pageToGo,
-          params: {
-            nudgeId: nudge.id,
-          },
-        });
-      }
-    },
-    nudgeColumns(nudges) {
-      let items = [];
-      if (isEmpty(nudges)) return items;
-      nudges.forEach((n, i) => {
-        let idx = i % 3;
-        if (!items[idx]) items[idx] = [];
-        items[idx].push(n);
-      });
-      return items;
-    },
-    async retrieveNudges() {
-      try {
-        this.loadingData = true;
-        const allNudges = await homeService.getAllNudges();
-        this.nudges = homeService.getValidNudges(allNudges);
-        this.loadingData = false;
-      } catch (error) {
-        this.loadingData = false;
-      }
-    },
-    setValidNudges() {
-      console.log("setValidNudges");
-
-      let result = this.nudges;
-
-      console.log("this.nudges", this.nudges);
-
-      const activeFeed = this.feedNavs.find((feed) => feed.isActive);
-
-      console.log("activeFeed", activeFeed);
-
-      console.log("this.isForYou", this.isForYou);
-
-      console.log("this.customer", this.customer);
-
-      /*result = result.filter((it) => {
-        if (!activeFeed && this.isForYou) {
-          if (!isEmpty(this.customer.interests)) {
-            let interests = this.customer.interests.split(",").map((item) => {
-              return {
-                item: item.trim(),
-                selected: it.tags.includes(item.trim()),
-              };
-            });
-            return (
-              interests.filter((f) => {
-                return f.selected;
-              }).length > 0
-            );
-          }
-          return false;
-        }
-        return it.tags.includes(activeFeed.name);
-      });*/
-
-      this.validNudges = result;
-    },
-    setFilteredEvents() {
-      let events = [];
-      if (!isEmpty(this.events)) {
-        events = this.events.filter((ev) => {
-          return ev.eventCategories.map((c) => c.id).includes(this.selectedCategory);
-        });
-      }
-      this.filteredEvents = events?.map((ev) => {
-        let sessions = ev.sessions.map((s) => {
-          return { ...s, ...{ parent: ev } };
-        });
-        ev.sessions = sessions;
-        return ev;
-      });
-    },
-    async storeChanged() {
-      try {
-        this.loading = true;
-        await this.refreshMainData(true);
-        this.loading = false;
-      } catch (error) {
-        this.loading = false;
-        this.showNotification("alert", "error_outline", error);
-      }
-    },
     resizeBannerHandler() {
       this.isDesktop = window.innerWidth >= 672;
     },
@@ -348,10 +153,8 @@ export default {
   async created() {
     try {
       this.isDestroyed = false;
-      this.activeFooterNavId = 1;
       this.loading = true;
       this.setBanners();
-      await this.refreshMainData(true);
     } catch (error) {
       this.showNotification("alert", "error_outline", error);
     } finally {

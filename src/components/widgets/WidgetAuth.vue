@@ -61,14 +61,14 @@
             <div class="close-dropdown" @click="toggleDropdown">&times;</div>
           </div>
           <div class="dropdown-body">
-            <div class="dropdown-item" @click="gotoPage('Services')">
+            <div class="dropdown-item" @click="goToElement($event, 'services')">
               <div class="dropdown-li">
                 <!-- <span class="material-icons-outlined">settings</span> -->
                 <span>Services</span>
               </div>
               <span class="dropdown-nav-icon material-icons">chevron_right</span>
             </div>
-            <div class="dropdown-item" @click="gotoPage('ExperiencesPage')">
+            <div class="dropdown-item" @click="gotoPage('ExperiencesAndEventsPage')">
               <div class="dropdown-li">
                 <span>Experiences & Events</span>
               </div>
@@ -148,6 +148,47 @@ export default {
     },
   },
   methods: {
+    async goToElement(event, elementId) {
+      this.showDropdown = false;
+      event.preventDefault();
+      const onHome = this.$route.name === "EventsPage" || this.$route.path === "/";
+      if (!onHome) {
+        await this.$router.push({ name: "EventsPage" });
+      }
+      await this.$nextTick();
+      // Router scrollBehavior resets the window after this tick.
+      setTimeout(() => this.scrollToElement(elementId), 0);
+    },
+    scrollToElement(elementId, attempt = 0) {
+      const target = document.getElementById(elementId);
+      if (!target) {
+        if (attempt < 30) {
+          requestAnimationFrame(() => this.scrollToElement(elementId, attempt + 1));
+        }
+        return;
+      }
+      const scroller = this.getScrollParent(target);
+      const nav = document.querySelector(".sd-header .header-con");
+      let headerOffset = 0;
+      if (scroller === window && nav) {
+        headerOffset = nav.getBoundingClientRect().height;
+      }
+      const top = (scroller === window
+        ? target.getBoundingClientRect().top + window.scrollY
+        : scroller.scrollTop + target.getBoundingClientRect().top - scroller.getBoundingClientRect().top
+      ) - headerOffset;
+      scroller.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    },
+    getScrollParent(element) {
+      let parent = element.parentElement;
+      while (parent) {
+        const overflowY = window.getComputedStyle(parent).overflowY;
+        const canScroll = parent.scrollHeight > parent.clientHeight + 1;
+        if ((overflowY === "auto" || overflowY === "scroll") && canScroll) return parent;
+        parent = parent.parentElement;
+      }
+      return window;
+    },
     logout(){
       this.$emit('logout');
     },

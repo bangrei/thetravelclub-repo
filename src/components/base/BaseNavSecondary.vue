@@ -5,7 +5,9 @@
 </template>
 
 <script>
+import utility from "@/presentation/mixins/utility.js";
 export default {
+  mixins: [utility],
   data() {
     return {};
   },
@@ -15,6 +17,11 @@ export default {
       let hq = data?.headquarter;
       if(!hq) return '';
       return hq.custom?.violatorText || '';
+    }
+  },
+  mounted(){
+    if(!this.$store.getters.hasInited) {
+      this.refreshMainData(true);
     }
   }
 };
