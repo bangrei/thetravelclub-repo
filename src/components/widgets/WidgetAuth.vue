@@ -4,10 +4,6 @@
       <div class="auth-con desktop-view">
         <span @click="goSignup()" class="auth-btn active">Create account</span>
         <span @click="gotoPage('LoginPage')" class="auth-btn active">Login</span>
-        <div class="cart-elem desktop-view" @click="checkOut">
-          <span class="material-icons-outlined">shopping_cart</span>
-          <span class="cartitem-count" v-if="countCart">{{ countCart }}</span>
-        </div>
       </div>
     </div>
     <div class="auth-content desktop-view" v-else>
