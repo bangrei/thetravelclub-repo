@@ -92,8 +92,7 @@ export default {
         {
           name: "Receipt Storage",
           link: "/receipt-storage",
-          image: "",
-          icon: "receipt_long",
+          image: "receipt-storage-thumbnail",
           enabled: true,
         },
         {

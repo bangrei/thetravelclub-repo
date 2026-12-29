@@ -162,5 +162,15 @@
     640,
     768,
     1080
+  ],
+  "receipt-storage-thumbnail": [
+    640,
+    768,
+    1080
+  ],
+  "receipt-storage-banner": [
+    640,
+    1280,
+    1920
   ]
 }
