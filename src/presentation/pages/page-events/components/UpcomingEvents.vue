@@ -99,7 +99,19 @@ export default {
     },
   },
   created() {
-    this.initEvents();
+    if (this.$store.getters.hasInited) {
+      this.initEvents();
+      return;
+    }
+    const unwatch = this.$watch(
+      () => this.$store.getters.hasInited,
+      (hasInited) => {
+        if (hasInited) {
+          unwatch();
+          this.initEvents();
+        }
+      }
+    );
   }
 }
 </script>
